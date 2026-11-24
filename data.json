@@ -1,7 +1,9 @@
 {
   "about": "أنا أدهم ياسر محمد، مطور ومؤسس 7adhm Studios من الفيوم، مصر. ببني تطبيقات وألعاب ويب كاملة تشتغل من المتصفح على أي موبايل من غير ما تحمل حاجة: لمّة للشات والمكالمات الصوت والفيديو، وDEAD ZONE لعبة زومبي عالم مفتوح. هدفي أعمل منتجات يستخدمها كل الناس، وكل مشروع جديد بعمله بينزل هنا الأول.",
   "mainPhoto": "assets/photos/photo1.jpg",
-  "photos": ["assets/photos/photo1.jpg"],
+  "photos": [
+    "assets/photos/photo1.jpg"
+  ],
   "works": [
     {
       "name": "لمّة",
@@ -10,14 +12,6 @@
       "file": "works/lamma.html",
       "fileLabel": "حمّل نسخة الويب",
       "icon": "works/lamma-icon-512.png"
-    },
-    {
-      "name": "DEAD ZONE",
-      "desc": "لعبة زومبي من منظور علوي: مدينة مفتوحة كبيرة، 3 أسلحة، 3 أنواع زومبي، موجات متصاعدة، وخريطة مصغرة. بتشتغل من المتصفح على الموبايل والكمبيوتر.",
-      "link": "https://adhmvip1234.github.io/dead-zone/",
-      "file": "",
-      "fileLabel": "",
-      "icon": "works/deadzone-icon.png"
     }
   ]
 }
