@@ -16,8 +16,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
 <style>
 :root{
   --bg:#0d0d10; --bg2:#141419; --card:rgba(28,28,34,.72); --card-solid:#1c1c22;
@@ -276,13 +274,11 @@ footer a{color:var(--gold);text-decoration:none}
 
     <div id="authView">
       <h2>منطقة المطور 🔒</h2>
-      <p class="hint">المنطقة دي لصاحب الموقع بس. سجل دخولك بحساب Google بتاعه عشان تكمل.</p>
-      <button class="g-btn" id="googleBtn">
-        <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.5 6.1 29.5 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.5 6.1 29.5 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
-        الدخول بحساب Google
-      </button>
+      <p class="hint">المنطقة دي لصاحب الموقع بس. الصق مفتاح النشر بتاعك عشان تدخل، وهيتحفظ على جهازك مرة واحدة.</p>
+      <div class="field"><input type="password" id="loginToken" placeholder="مفتاح النشر" dir="ltr"></div>
+      <button class="btn btn-gold btn-full" id="loginBtn">دخول</button>
       <div id="authMsg"></div>
-      <p class="small-note">الزوار يقدروا يشوفوا الشغل ويحمّلوه بس. النشر والتعديل لأدهم بس بعد تسجيل الدخول.</p>
+      <p class="small-note">الزوار يقدروا يشوفوا الشغل ويحمّلوه بس. النشر والتعديل لأدهم بس بالمفتاح.</p>
     </div>
 
     <div id="adminView" hidden>
@@ -335,7 +331,6 @@ footer a{color:var(--gold);text-decoration:none}
 
 <script>
 'use strict';
-const OWNER_EMAIL = 'yadhm12345@gmail.com';
 const REPO = 'adhmvip1234/adhmvip1234.github.io';
 const DEFAULT_DATA = {
   about: '',
@@ -344,7 +339,6 @@ const DEFAULT_DATA = {
   works: []
 };
 let siteData = JSON.parse(JSON.stringify(DEFAULT_DATA));
-let auth = null;
 
 /* ---------- theme ---------- */
 const themeBtn = document.getElementById('themeBtn');
@@ -475,7 +469,7 @@ function switchTab(name){
   if (name === 'token') renderTokenStatus();
 }
 
-function isOwner(){ return auth && auth.currentUser && auth.currentUser.email === OWNER_EMAIL; }
+function isOwner(){ return !!getToken(); }
 function refreshAdminView(){
   const ok = isOwner();
   document.getElementById('authView').hidden = ok;
@@ -483,44 +477,19 @@ function refreshAdminView(){
   if (ok) renderTokenStatus();
 }
 
-/* ---------- firebase auth ---------- */
-function initFirebase(){
-  try{
-    firebase.initializeApp({
-      apiKey: 'AIzaSyBRDmvPfBOkhQcWaBmpuYwFLGUWbd9vAcM',
-      authDomain: 'lamma-b44c1.firebaseapp.com',
-      projectId: 'lamma-b44c1',
-      messagingSenderId: '77280633633',
-      appId: '1:77280633633:web:4ddac295dac3d97759d460'
-    });
-    auth = firebase.auth();
-    auth.getRedirectResult().catch(() => {});
-    auth.onAuthStateChanged((u) => {
-      if (u && u.email !== OWNER_EMAIL){
-        auth.signOut();
-        document.getElementById('authMsg').textContent = 'الحساب ده مش حساب صاحب الموقع.';
-        toast('الدخول مسموح لصاحب الموقع بس', true);
-        return;
-      }
-      if (u){ toast('أهلا بيك يا أدهم 👋'); }
-      refreshAdminView();
-    });
-  }catch(e){}
-}
-document.getElementById('googleBtn').addEventListener('click', () => {
+/* ---------- developer login (publish token) ---------- */
+document.getElementById('loginBtn').addEventListener('click', () => {
+  const v = document.getElementById('loginToken').value.trim();
+  if (!v){ document.getElementById('authMsg').textContent = 'الصق المفتاح الأول'; return; }
+  try{ localStorage.setItem(TOKEN_KEY, v); }catch(e){}
+  document.getElementById('loginToken').value = '';
   document.getElementById('authMsg').textContent = '';
-  if (!auth){ document.getElementById('authMsg').textContent = 'لسه بيحمل... جرب تاني بعد ثانية'; return; }
-  const provider = new firebase.auth.GoogleAuthProvider();
-  provider.setCustomParameters({prompt: 'select_account'});
-  auth.signInWithPopup(provider).catch((err) => {
-    if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/popup-closed-by-user' || err.code === 'auth/cancelled-popup-request')){
-      auth.signInWithRedirect(provider);
-    } else {
-      document.getElementById('authMsg').textContent = 'حصلت مشكلة في الدخول. جرب تاني.';
-    }
-  });
+  renderTokenStatus();
+  refreshAdminView();
+  toast('أهلا بيك يا أدهم 👋');
 });
-document.getElementById('logoutBtn').addEventListener('click', () => { if (auth) auth.signOut(); toast('سجلت خروج'); });
+document.getElementById('loginToken').addEventListener('keydown', (e) => { if (e.key === 'Enter') document.getElementById('loginBtn').click(); });
+document.getElementById('logoutBtn').addEventListener('click', () => { modal.classList.remove('open'); });
 
 /* ---------- publish token ---------- */
 const TOKEN_KEY = 'adhm_site_token';
@@ -797,7 +766,6 @@ if ('serviceWorker' in navigator && location.protocol === 'https:'){
 }
 
 /* ---------- go ---------- */
-if (window.firebase) initFirebase(); else addEventListener('load', initFirebase);
 loadData();
 </script>
 </body>
