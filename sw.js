@@ -1,4 +1,4 @@
-const CACHE = 'adhm-site-v1';
+const CACHE = 'adhm-site-v2';
 const SHELL = [
   './',
   'index.html',
@@ -25,7 +25,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET') return;
-  if (url.origin === location.origin && url.pathname.endsWith('data.json')) {
+  if (url.origin === location.origin && (e.request.mode === 'navigate' || url.pathname.endsWith('data.json') || url.pathname.endsWith('.html'))) {
     e.respondWith(
       fetch(e.request)
         .then((res) => {
