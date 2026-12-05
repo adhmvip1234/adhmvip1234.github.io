@@ -1,4 +1,4 @@
-var C = 'snake7adhm-v6';
+var C = 'snake7adhm-v7';
 var ASSETS = ['./', './index.html', './game.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(C).then(function (c) { return c.addAll(ASSETS); }).then(function () { return self.skipWaiting(); }));
