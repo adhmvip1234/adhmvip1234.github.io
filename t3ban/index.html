@@ -22,23 +22,23 @@ html,body{width:100%;height:100%;overflow:hidden;background:#06070d;color:#e9eef
 
 /* ---------- HUD ---------- */
 #hud{position:fixed;inset:0;pointer-events:none;padding:calc(8px + env(safe-area-inset-top)) 10px 10px}
-#scoreBox{position:absolute;top:calc(8px + env(safe-area-inset-top));right:10px;background:rgba(10,13,22,.62);
-  border:1px solid rgba(120,160,255,.22);border-radius:14px;padding:7px 12px;backdrop-filter:blur(8px);
+#scoreBox{position:absolute;top:calc(8px + env(safe-area-inset-top));right:10px;background:rgba(255,255,255,.86);
+  border:1px solid rgba(18,90,105,.18);box-shadow:0 4px 14px rgba(6,50,60,.12);border-radius:14px;padding:7px 12px;backdrop-filter:blur(8px);
   min-width:104px;text-align:center}
-#scoreBox .lbl{font-size:10px;color:#8ea0c0;letter-spacing:.5px}
-#scoreVal{font-size:22px;font-weight:800;color:#fff;line-height:1.1;font-variant-numeric:tabular-nums}
-#scoreSub{font-size:10.5px;color:#9fb0cc;margin-top:1px}
-#lb{position:absolute;top:calc(8px + env(safe-area-inset-top));left:10px;width:152px;background:rgba(10,13,22,.55);
-  border:1px solid rgba(120,160,255,.18);border-radius:14px;padding:6px 8px;backdrop-filter:blur(8px);font-size:11.5px}
-#lb h4{font-size:10px;font-weight:700;color:#8ea0c0;margin-bottom:4px;letter-spacing:.5px;text-align:center}
+#scoreBox .lbl{font-size:10px;color:#5b7f8c;letter-spacing:.5px}
+#scoreVal{font-size:22px;font-weight:800;color:#0e3540;line-height:1.1;font-variant-numeric:tabular-nums}
+#scoreSub{font-size:10.5px;color:#4e7683;margin-top:1px}
+#lb{position:absolute;top:calc(8px + env(safe-area-inset-top));left:10px;width:152px;background:rgba(255,255,255,.82);
+  border:1px solid rgba(18,90,105,.16);box-shadow:0 4px 14px rgba(6,50,60,.10);border-radius:14px;padding:6px 8px;backdrop-filter:blur(8px);font-size:11.5px}
+#lb h4{font-size:10px;font-weight:700;color:#5b7f8c;margin-bottom:4px;letter-spacing:.5px;text-align:center}
 #lb ol{list-style:none}
-#lb li{display:flex;justify-content:space-between;gap:6px;padding:1.5px 0;color:#c6d2e6}
-#lb li.me{color:#7ef9a2;font-weight:800}
+#lb li{display:flex;justify-content:space-between;gap:6px;padding:1.5px 0;color:#1c4a57}
+#lb li.me{color:#0b7a45;font-weight:800}
 #lb li span:first-child{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#lb li span:last-child{flex:0 0 auto;color:#93a4c2}
-#lb li.me span:last-child{color:#7ef9a2}
+#lb li span:last-child{flex:0 0 auto;color:#547f8b}
+#lb li.me span:last-child{color:#0b7a45}
 #feed{position:absolute;top:calc(198px + env(safe-area-inset-top));left:10px;width:168px;font-size:11px;line-height:1.5}
-#feed div{background:rgba(10,13,22,.5);border-radius:9px;padding:3px 8px;margin-bottom:4px;color:#cfd9ea;animation:fin .25s ease-out}
+#feed div{background:rgba(255,255,255,.82);border-radius:9px;padding:3px 8px;margin-bottom:4px;color:#1c4a57;animation:fin .25s ease-out}
 @keyframes fin{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
 #miniWrap{position:absolute;bottom:calc(10px + env(safe-area-inset-bottom));left:10px;width:92px;height:92px;
   border-radius:50%;background:rgba(8,10,18,.55);border:1px solid rgba(120,160,255,.18);backdrop-filter:blur(6px);overflow:hidden}
@@ -117,12 +117,16 @@ h2.t{font-size:18px;font-weight:900;text-align:center;margin-bottom:12px}
 .stats span{font-size:10px;color:#8ea0c0}
 .big{text-align:center;font-size:12.5px;color:#9fb0cc;margin:6px 0 10px}
 .big b{color:#7ef9a2;font-size:15px}
+.mlogo{width:46px;height:46px;border-radius:13px;display:block;margin:0 auto 6px;box-shadow:0 4px 14px rgba(0,30,40,.35)}
 .coinrow{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:800;color:#ffd166;
   background:rgba(255,209,102,.1);border:1px solid rgba(255,209,102,.3);border-radius:12px;padding:7px;margin-bottom:10px}
 
 /* splash */
 #splash{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  background:radial-gradient(circle at 50% 40%,#0d1730,#04050a 70%);transition:opacity .5s}
+  background:#0d2a33 url(splash.jpg) center/cover no-repeat;transition:opacity .5s}
+#splash:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,26,32,.55),rgba(4,26,32,.72));pointer-events:none}
+#splash>*{position:relative;z-index:1}
+#splash .slogo{width:118px;height:118px;border-radius:28px;box-shadow:0 10px 30px rgba(0,30,40,.45);margin-bottom:16px}
 #splash .ring{width:104px;height:104px;border-radius:50%;border:3px solid rgba(61,220,255,.18);
   border-top-color:#7ef9a2;border-right-color:#3ddcff;animation:spin 1s linear infinite;margin-bottom:18px;
   display:flex;align-items:center;justify-content:center;font-size:40px}
@@ -149,12 +153,13 @@ h2.t{font-size:18px;font-weight:900;text-align:center;margin-bottom:12px}
 #rot.hide{display:none}
 #rot b{font-size:46px}
 </style>
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 </head>
 <body>
 <canvas id="cv"></canvas>
 
 <div id="splash">
-  <div class="ring">🐍</div>
+  <img class="slogo" src="icon-192.png" alt="T3BAN.io">
   <b>T3BAN.io</b>
   <i>سناك أرينا</i>
   <div class="bar"><span></span></div>
@@ -176,7 +181,7 @@ h2.t{font-size:18px;font-weight:900;text-align:center;margin-bottom:12px}
 
 <div id="register" class="screen hide">
   <div class="card">
-    <div class="logo"><b>T3BAN.io</b><i>سناك أرينا</i></div>
+    <div class="logo"><img class="mlogo" src="icon-192.png" alt=""><b>T3BAN.io</b><i>سناك أرينا</i></div>
     <p class="hint" style="margin:12px 0 4px">اعمل حسابك على الجهاز وابدأ تكسب عملات وتفتح ثعابين.</p>
     <label class="f" for="regName">اسمك</label>
     <input id="regName" type="text" maxlength="12" placeholder="اكتب اسمك" autocomplete="off">
@@ -187,7 +192,7 @@ h2.t{font-size:18px;font-weight:900;text-align:center;margin-bottom:12px}
 
 <div id="menu" class="screen hide">
   <div class="card">
-    <div class="logo"><b>T3BAN.io</b><i>سناك أرينا</i></div>
+    <div class="logo"><img class="mlogo" src="icon-192.png" alt=""><b>T3BAN.io</b><i>سناك أرينا</i></div>
     <div class="prof">
       <div class="av" id="profAv">ا</div>
       <div class="nm"><b id="profName">ادهم</b><span id="profStats">أفضل 0 · 0 مباراة</span></div>
@@ -286,7 +291,7 @@ h2.t{font-size:18px;font-weight:900;text-align:center;margin-bottom:12px}
 
 <div id="toast"></div>
 
-<script src="game.js?v=12"></script>
+<script src="game.js?v=13"></script>
 <div id="stick"><div id="knob"></div></div>
 <div id="rot" class="hide"><b>&#128241;&#8635;</b><div>&#1604;&#1601;&#1617; &#1575;&#1604;&#1605;&#1608;&#1576;&#1575;&#1610;&#1604; &#1576;&#1575;&#1604;&#1593;&#1585;&#1590;<br>&#1593;&#1588;&#1575;&#1606; &#1578;&#1604;&#1593;&#1576; &#1589;&#1581;</div></div>
 </body>
