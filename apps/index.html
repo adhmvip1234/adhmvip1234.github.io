@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>7ADHM Apps</title>
+<meta name="description" content="Apps by Adhm Yasser Mohamed - 7ADHM STUDIOS">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="7ADHM Apps"><meta name="application-name" content="7ADHM Apps">
+<meta name="theme-color" content="#f6f3ee">
+<style>
+:root{--bg:#f6f3ee;--card:#fffdf9;--ink:#2a2926;--mut:#7b776f;--acc:#a98340;--line:#e6e0d5;--on:#fff}
+html[data-theme=dark]{--bg:#13161a;--card:#1d2126;--ink:#eceae5;--mut:#9a9fa6;--acc:#d3b274;--line:#2a2f36;--on:#1a1608}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Sans Arabic','Segoe UI',Tahoma,system-ui,sans-serif;min-height:100vh;min-height:100dvh}
+.wrap{max-width:720px;margin:0 auto;padding-bottom:90px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:22px 20px 8px}
+.brand{font-weight:700;font-size:18px;letter-spacing:.5px}.brand small{display:block;font-weight:400;font-size:11px;color:var(--mut);letter-spacing:0}
+.tools{display:flex;gap:8px}
+button{font:inherit;color:inherit;cursor:pointer}
+.ib{width:40px;height:40px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:18px}
+.search{margin:10px 20px;height:46px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 14px;color:var(--mut)}
+.search input{flex:1;border:0;background:transparent;outline:0;font:inherit;font-size:14px;color:var(--ink);min-width:0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:8px 20px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,1fr)}}
+.c{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 12px;text-align:center;display:block;width:100%;transition:transform .15s}
+.c:active{transform:scale(.97)}
+.c img,.ph{width:84px;height:84px;border-radius:20px;display:block;margin:0 auto 12px;object-fit:cover}
+.ph{background:var(--line);display:grid;place-items:center;font-size:34px;font-weight:700;color:var(--acc)}
+.c b{font-size:15px;display:block}.c span{display:block;font-size:11px;color:var(--mut);margin-top:3px}
+.add{border:1px dashed var(--acc);background:transparent;color:var(--acc);display:grid;place-items:center;font-size:13px;min-height:168px}
+.add i{font-style:normal;font-size:34px;display:block}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:30px 0;font-size:14px}
+.foot{text-align:center;font-size:12px;color:var(--mut);margin-top:26px;padding:0 20px}
+.foot a{color:var(--acc);text-decoration:none}
+.dim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:none}
+.pop{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--bg);border-radius:28px 28px 0 0;padding:26px 20px calc(110px + env(safe-area-inset-bottom));border-top:1px solid var(--line);transform:translateY(105%);transition:transform .25s;max-width:720px;margin:0 auto;max-height:88vh;overflow:auto}
+.open .dim{display:block}.open .pop{transform:none}
+.pop .hd{text-align:center}.pop .hd img,.pop .hd .ph{width:96px;height:96px;border-radius:24px;margin:0 auto}
+.pop h2{margin:10px 0 2px;font-size:22px}.pop .m{font-size:12px;color:var(--mut)}
+.pop p{margin:16px 0 4px;font-size:13.5px;line-height:1.8;color:var(--mut);white-space:pre-wrap}
+.btn{display:block;height:50px;border-radius:14px;background:var(--acc);color:var(--on);text-align:center;line-height:50px;font-weight:700;font-size:15px;margin-top:12px;border:0;width:100%;text-decoration:none}
+.btn.o{background:transparent;border:1.5px solid var(--acc);color:var(--acc);line-height:47px}
+.btn.d{background:transparent;border:1.5px solid #b5483c;color:#b5483c;line-height:47px}
+.sheet{position:fixed;inset:0;z-index:30;background:var(--bg);padding:22px 20px calc(110px + env(safe-area-inset-bottom));overflow:auto;display:none}
+.sheet.show{display:block}
+.sheet .in{max-width:720px;margin:0 auto}
+.sheet h2{font-size:22px;margin:6px 0 4px}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 16px;margin-top:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}.row:last-child{border:0}
+.row em{font-style:normal;color:var(--mut);font-size:13px;overflow-wrap:anywhere}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{padding:6px 12px;border-radius:10px;border:1px solid var(--line);font-size:12px;background:transparent}.seg button.a{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.f{margin-top:12px}.f label{font-size:12px;color:var(--mut);display:block;margin-bottom:5px}
+.f input,.f textarea{width:100%;border-radius:12px;background:var(--card);border:1px solid var(--line);padding:11px 12px;font:inherit;font-size:14px;color:var(--ink);outline:0}
+.f input:focus,.f textarea:focus{border-color:var(--acc)}
+.f textarea{height:96px;resize:none;line-height:1.7}
+.u{display:flex;gap:14px;align-items:flex-end;margin-top:14px}
+.up{width:84px;height:84px;flex:none;border-radius:20px;border:1.5px dashed var(--acc);display:grid;place-items:center;color:var(--acc);font-size:12px;text-align:center;cursor:pointer;overflow:hidden;background-size:cover;background-position:center}
+.note{text-align:center;font-size:12px;color:var(--mut);margin-top:10px;min-height:18px}
+.err{color:#b5483c}
+.back{position:absolute;top:22px;inset-inline-end:auto}
+.hdr{display:flex;align-items:center;justify-content:space-between}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px -20px 0;padding:0 20px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal>*{flex:0 0 auto;height:38vh;scroll-snap-align:center;border-radius:18px;background:#000;border:1px solid var(--line)}
+.gal video{width:min(78%,calc(38vh * .5625 + 8px));object-fit:contain}
+.gal img{width:calc(38vh * .75);object-fit:cover}
+.gal.one{justify-content:center}
+.cnt{text-align:center;font-size:11px;color:var(--mut);margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:5px 6px 5px 10px;font-size:12px}
+.chip img{width:34px;height:34px;border-radius:8px;object-fit:cover}
+.chip button{border:0;background:transparent;font-size:14px;color:var(--mut);padding:2px 6px}
+.pick{display:block;text-align:center;border:1.5px dashed var(--acc);color:var(--acc);border-radius:12px;padding:10px;font-size:13px;cursor:pointer}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:10px;overflow:hidden;display:none}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+.c{position:relative}
+.nbdg{position:absolute;top:10px;inset-inline-start:10px;background:var(--acc);color:var(--on);font-size:10.5px;font-weight:700;padding:2px 9px;border-radius:8px}
+.gal iframe{width:min(86vw,640px);border:0}
+.ntc{margin:8px 20px 0;padding:11px 14px;border-radius:14px;background:var(--card);border:1px solid var(--acc);font-size:13px;display:none;align-items:center;justify-content:space-between;gap:10px}
+.ntc.show{display:flex}.ntc button{border:0;background:transparent;font-size:16px;color:var(--mut)}
+.off{margin:8px 20px 0;padding:10px 14px;border-radius:14px;background:var(--card);border:1px dashed var(--line);font-size:12.5px;color:var(--mut);display:none;align-items:center;justify-content:space-between;gap:10px}
+.off.show{display:flex}.off button{border:1px solid var(--acc);color:var(--acc);background:transparent;border-radius:10px;padding:5px 12px;font-size:12px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-size:13px;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.s{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">7ADHM Apps<small data-t="tagline"></small></div>
+    <div class="tools"><button class="ib" id="themeBtn" aria-label="theme"></button><button class="ib" id="setBtn" aria-label="settings">⚙</button></div>
+  </div>
+  <div class="ntc" id="ntc"><span id="ntcT"></span><button id="ntcX" aria-label="x">✕</button></div>
+  <div class="off" id="off"><span data-t="offline"></span><button id="offRetry" data-t="retry"></button></div>
+  <label class="search"><span>🔍</span><input id="q" type="search" autocomplete="off" data-p="search"></label>
+  <div class="grid" id="grid"></div>
+  <div class="foot"><span data-t="contact"></span> <a id="mail" href="mailto:yadhm4049@gmail.com">yadhm4049@gmail.com</a></div>
+</div>
+
+<div id="detail"><div class="dim" id="dd"></div><div class="pop" id="dp"></div></div>
+
+<div class="sheet" id="settings"><div class="in">
+  <div class="hdr"><h2 data-t="settings"></h2><button class="ib" data-close="settings">✕</button></div>
+  <div class="sec">
+    <div class="row"><span data-t="appearance"></span><div class="seg" id="themeSeg"></div></div>
+    <div class="row"><span data-t="language"></span><div class="seg" id="langSeg"></div></div>
+  </div>
+  <div class="sec">
+    <div class="row"><span data-t="company"></span><em>7ADHM STUDIOS</em></div>
+    <div class="row"><span data-t="developer"></span><em data-t="devname"></em></div>
+    <div class="row"><span data-t="contactL"></span><em>yadhm4049@gmail.com</em></div>
+  </div>
+  <div class="sec" id="extra" style="display:none">
+    <div class="row" id="storeRow" style="display:none"><span data-t="storeapk"></span><div class="seg"><button id="storeBtn" data-t="dl"></button></div></div>
+    <div class="row" id="instRow" style="display:none"><span data-t="install"></span><div class="seg"><button id="instBtn" data-t="installgo"></button></div></div>
+  </div>
+  <div class="sec"><div class="row"><span data-t="owner"></span><div class="seg"><button id="ownBtn"></button></div></div></div>
+  <div class="f" id="ownForm" style="display:none"><label data-t="ownpass"></label><input type="password" id="ownPass" autocomplete="current-password"><button class="btn" id="ownGo" data-t="signin"></button><div class="note" id="ownNote"></div></div>
+</div></div>
+
+<div class="sheet" id="create"><div class="in">
+  <div class="hdr"><h2 data-t="newproj"></h2><button class="ib" data-close="create">✕</button></div>
+  <div class="u"><label class="up" id="upBox"><span data-t="upicon"></span><input type="file" id="iconFile" accept="image/*" hidden></label>
+  <div class="f" style="flex:1;margin:0"><label data-t="appname"></label><input id="nName" maxlength="60"></div></div>
+  <div class="f"><label data-t="desc"></label><textarea id="nDesc" maxlength="1500"></textarea></div>
+  <div class="f"><label data-t="apklink"></label><input id="nApk" type="url" inputmode="url" dir="ltr" placeholder="https://"></div>
+  <div class="f"><label data-t="sitelink"></label><input id="nSite" type="url" inputmode="url" dir="ltr" placeholder="https://"></div>
+  <div class="f"><label data-t="video"></label><input id="nVid" type="url" inputmode="url" dir="ltr" placeholder="https://"></div>
+  <div class="f"><label data-t="images"></label><label class="pick"><span data-t="pickimg"></span><input type="file" id="imgFiles" accept="image/*" multiple hidden></label><div class="chips" id="imgChips"></div></div>
+  <div class="bar" id="bar"><i></i></div>
+  <button class="btn" id="pubBtn" data-t="publish"></button>
+  <div class="note" id="pubNote"></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const SEED=[
+ {id:"lamma",icon:"lamma.png",name:{ar:"لمّة",en:"Lamma"},tag:{ar:"دردشة زي واتساب",en:"WhatsApp-style chat"},
+  desc:{ar:"لمّة تطبيق دردشة زي واتساب: رسائل مشفرة، رسائل صوتية، صور وفيديو وملفات، حالات، مجموعات، وتثبيت وحذف للرسائل. التسجيل بالاسم بس، من غير رقم تليفون. ضيف أصحابك بكود وابدأ الدردشة.",
+        en:"Lamma is a WhatsApp-style chat app: encrypted messages, voice notes, photos, video and files, statuses and groups. You sign up with just a name, no phone number. Add friends with a code and start chatting."},
+  apk:"https://files.catbox.moe/o2wr0i.apk",site:"https://lamma-7adhm.netlify.app",video:"media/lamma.mp4",poster:"media/lamma.jpg"},
+ {id:"rush",icon:"rush.png",name:{ar:"Nitrix Rush",en:"Nitrix Rush"},tag:{ar:"سباق سيارات ثلاثي الأبعاد",en:"3D car racing"},
+  desc:{ar:"لعبة سباق سيارات ثلاثية الأبعاد: أربع حلبات (ساحل، صحراء، مدينة بالليل، جبل) بمطر وضباب وتلج، وضع مهنة بعملات وتطوير للعربيات، تحدي يومي، مطاردة شرطة، وسباق أونلاين مع أصحابك بكود من 5 حروف.",
+        en:"A 3D car racing game: four tracks (coast, desert, night city, mountain) with rain, fog and snow, a career mode with coins and car upgrades, a daily challenge, police chases, and online races with friends using a 5-letter room code."},
+  apk:"https://files.catbox.moe/rgxy2z.apk",site:"https://nitrix-rush-7adhm.netlify.app",video:"media/rush.mp4",poster:"media/rush.jpg"},
+ {id:"qafel",icon:"qafel.png",name:{ar:"قافل",en:"Qafel"},tag:{ar:"القفل بالساعة",en:"Clock-code lock"},
+  desc:{ar:"رمز فتح شاشتك هو الوقت نفسه: الساعة 8:55 يبقى الرمز 855، وكل دقيقة الرمز بيتغير، فمحدش يقدر يشوفه ويفتح بيه. فيه رمز احتياطي وتلات تصميمات وزر تحديث جوه التطبيق، والتطبيق مش بيلمس رمز تليفونك الأصلي.",
+        en:"Your unlock code is the time itself: at 8:55 the code is 855, and it changes every minute, so anyone who sees you type it cannot reuse it. It has a backup code, three themes and an in-app update button, and it never touches your phone's own lock."},
+  apk:"https://adhmvip1234.github.io/qafel/Qafel-latest.apk",site:"",video:"media/qafel.mp4",poster:"media/qafel.jpg"}
+];
+const T={
+ ar:{offline:"مفيش اتصال بالإنترنت. التطبيقات الأساسية شغالة، والتطبيقات الجديدة هتظهر لما النت يرجع.",retry:"حاول تاني",storeapk:"تحميل متجر التطبيقات (APK)",install:"ثبّت الموقع على الشاشة الرئيسية",installgo:"تثبيت",newb:"جديد",newn:"تطبيق جديد:",toolarge:"الصور كبيرة. شيل صورة أو اختار صور أصغر.",noperm:"الحساب ده مش مسموح له بالنشر",tagline:"تطبيقات ادهم ياسر محمد",search:"ابحث عن تطبيق",contact:"التواصل:",settings:"الإعدادات",appearance:"المظهر",language:"اللغة",company:"اسم الشركة",developer:"المطوّر",devname:"ادهم ياسر محمد",contactL:"التواصل",owner:"وضع المالك",ownpass:"كلمة سر المالك",signin:"دخول",signout:"تسجيل الخروج",enter:"تفعيل",
+  auto:"تلقائي",dark:"ليلي",light:"نهاري",newproj:"مشروع جديد",newcard:"مشروع جديد",upicon:"ارفع الأيقونة",appname:"اسم التطبيق",desc:"الوصف",apklink:"رابط تحميل APK (اختياري)",sitelink:"رابط الموقع (اختياري)",publish:"نشر",
+  dl:"تحميل APK",visit:"فتح الموقع",close:"إغلاق",del:"حذف التطبيق",version:"الإصدار",none:"مفيش نتايج",ok:"تم",wrong:"كلمة السر غلط",neterr:"في مشكلة في الاتصال",needname:"اكتب اسم التطبيق",badurl:"الرابط لازم يبدأ بـ http",pubd:"اتنشر وظهر لكل الزوار",video:"فيديو (اختياري)",images:"صور (حتى 5، اختياري)",pickvid:"اختار فيديو",pickimg:"اختار صور",upvid:"بيرفع الفيديو",upimg:"بيرفع الصور",vidfail:"فشل رفع الفيديو. اتأكد من النت وجرب تاني، أو شيل الفيديو وانشر من غيره.",imgfail:"فشل رفع صورة. جرب تاني أو شيلها وانشر من غيرها.",toobig:"الفيديو أكبر من 80 ميجا. قصّره أو صغّره وجرب تاني.",badvid:"الملف ده مش فيديو يتشغل (mp4 أو webm)",maximg:"أقصى عدد 5 صور",pubing:"بينشر…",confirmdel:"تحذف التطبيق ده؟",owned:"مفعّل"},
+ en:{offline:"You are offline. The built-in apps still work, and new apps will show up when you are back online.",retry:"Retry",storeapk:"Download the store app (APK)",install:"Install the site on your home screen",installgo:"Install",newb:"New",newn:"New app:",toolarge:"The images are too large. Remove one or pick smaller ones.",noperm:"This account is not allowed to publish",tagline:"Apps by Adhm Yasser Mohamed",search:"Search apps",contact:"Contact:",settings:"Settings",appearance:"Appearance",language:"Language",company:"Company",developer:"Developer",devname:"Adhm Yasser Mohamed",contactL:"Contact",owner:"Owner mode",ownpass:"Owner password",signin:"Sign in",signout:"Sign out",enter:"Enable",
+  auto:"Auto",dark:"Night",light:"Day",newproj:"New project",newcard:"New project",upicon:"Upload icon",appname:"App name",desc:"Description",apklink:"APK download link (optional)",sitelink:"Website link (optional)",publish:"Publish",
+  dl:"Download APK",visit:"Open website",close:"Close",del:"Delete app",version:"Version",none:"No results",ok:"Done",wrong:"Wrong password",neterr:"Connection problem",needname:"Enter the app name",badurl:"Links must start with http",pubd:"Published, visible to every visitor",video:"Video (optional)",images:"Images (up to 5, optional)",pickvid:"Choose a video",pickimg:"Choose images",upvid:"Uploading video",upimg:"Uploading images",vidfail:"Video upload failed. Check your connection and try again, or remove the video and publish without it.",imgfail:"An image failed to upload. Try again or remove it and publish without it.",toobig:"The video is over 80 MB. Trim or shrink it and try again.",badvid:"That file is not a playable video (mp4 or webm)",maximg:"Up to 5 images",pubing:"Publishing…",confirmdel:"Delete this app?",owned:"On"}
+};
+T.ar.video="رابط فيديو (اختياري): mp4 مباشر أو يوتيوب";T.en.video="Video link (optional): direct mp4 or YouTube";
+const STORE_APK=""; /* set to the store APK link; the Settings row stays hidden while empty */
+const KEY="AIzaSyA859D19Awe-0kxrWm51pUETKbi0Zj8qeQ",PID="adhm-apps-7adhm",OWNER_EMAIL="yadhm4049@gmail.com";
+const DB="https://firestore.googleapis.com/v1/projects/"+PID+"/databases/(default)/documents";
+const $=s=>document.querySelector(s);
+const L=k=>localStorage.getItem(k);
+let lang=L("lang")||"ar", theme=L("theme")||"auto", pass=L("owner")||"", owner=false, remote=[], iconData="";
+const sysDark=matchMedia("(prefers-color-scheme: dark)");
+function isDark(){return theme==="dark"||(theme==="auto"&&sysDark.matches)}
+function t(k){return T[lang][k]}
+function mk(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function applyTheme(){document.documentElement.dataset.theme=isDark()?"dark":"light";document.querySelector('meta[name=theme-color]').content=isDark()?"#13161a":"#f6f3ee";$("#themeBtn").textContent=isDark()?"☀":"☾"}
+function applyLang(){
+ document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+ document.querySelectorAll("[data-p]").forEach(e=>e.placeholder=t(e.dataset.p));
+ seg("#themeSeg",[["auto",t("auto")],["dark",t("dark")],["light",t("light")]],theme,v=>{theme=v;localStorage.setItem("theme",v);applyTheme();applyLang()});
+ seg("#langSeg",[["ar","العربية"],["en","English"]],lang,v=>{lang=v;localStorage.setItem("lang",v);applyLang();render()});
+ $("#ownBtn").textContent=owner?t("signout"):t("enter");
+ document.title="7ADHM Apps";
+}
+function seg(sel,items,cur,fn){const box=$(sel);box.textContent="";items.forEach(([v,l])=>{const b=mk("button",v===cur?"a":"",l);b.onclick=()=>fn(v);box.appendChild(b)})}
+function all(){return SEED.map(a=>({id:a.id,icon:a.icon,name:a.name[lang],tag:a.tag[lang],desc:a.desc[lang],apk:a.apk,site:a.site,ver:a.ver,seed:1,video:a.video?{src:a.video,poster:a.poster}:null,imgs:a.images||[]}))
+ .concat(remote.map(a=>({id:a.id,icon:a.icon,name:a.name,tag:"",desc:a.desc,apk:a.apk,site:a.site,video:a.video?{src:a.video}:null,imgs:a.images||[]})))}
+function norm(s){return s.toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ّ/g,"")}
+function render(){
+ const g=$("#grid");g.textContent="";const q=norm($("#q").value.trim());
+ const list=all().filter(a=>!q||norm(a.name).includes(q)||norm(SEED.find(s=>s.id===a.id)?(SEED.find(s=>s.id===a.id).name.ar+" "+SEED.find(s=>s.id===a.id).name.en):"").includes(q));
+ list.forEach(a=>{const c=mk("button","c");c.appendChild(icon(a));c.appendChild(mk("b","",a.name));if(a.tag)c.appendChild(mk("span","",a.tag));if(isNew(a.id))c.appendChild(mk("i","nbdg",t("newb")));c.onclick=()=>openDetail(a);g.appendChild(c)});
+ if(owner&&!q){const b=mk("button","c add");const d=mk("div");d.appendChild(mk("i","","＋"));d.appendChild(document.createTextNode(t("newcard")));b.appendChild(d);b.onclick=()=>show("create");g.appendChild(b)}
+ if(!list.length&&!(owner&&!q))g.appendChild(mk("div","empty",t("none")));
+}
+function icon(a){if(a.icon){const i=new Image();i.src=a.icon;i.alt="";return i}return mk("div","ph",(a.name||"?").trim().charAt(0).toUpperCase())}
+function ytId(u){const m=/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/.exec(u||"");return m?m[1]:""}
+let curId="";
+function openDetail(a,re){curId=a.id;if(!re){clearNew(a.id);if(!a.seed)fullDoc(a.id).then(d=>{if(d&&curId===a.id&&$("#detail").classList.contains("open")&&d.images.length){const b=all().find(x=>x.id===a.id);if(b){b.imgs=d.images;openDetail(b,true)}}})}
+ const p=$("#dp");p.textContent="";const hd=mk("div","hd");hd.appendChild(icon(a));hd.appendChild(mk("h2","",a.name));
+ hd.appendChild(mk("div","m",(a.ver?t("version")+" "+a.ver+" · ":"")+"7ADHM STUDIOS"));p.appendChild(hd);
+ const n=(a.video?1:0)+(a.imgs?a.imgs.length:0);
+ if(n){const g=mk("div","gal"+(n===1?" one":""));
+  if(a.video){const y=ytId(a.video.src);if(y){const f=document.createElement("iframe");f.src="https://www.youtube.com/embed/"+y+"?playsinline=1&rel=0";f.allow="fullscreen; picture-in-picture";f.allowFullscreen=true;f.loading="lazy";g.appendChild(f)}else{const v=document.createElement("video");v.controls=true;v.playsInline=true;v.preload="metadata";v.src=a.video.src;if(a.video.poster)v.poster=a.video.poster;g.appendChild(v)}}
+  (a.imgs||[]).forEach(u=>{const i=new Image();i.src=u;i.alt="";i.loading="lazy";g.appendChild(i)});
+  p.appendChild(g);if(n>1){const c=mk("div","cnt","1 / "+n);p.appendChild(c);g.onscroll=()=>{const k=Math.round(Math.abs(g.scrollLeft)/(g.scrollWidth/n))+1;c.textContent=Math.min(k,n)+" / "+n}}}
+ if(a.desc)p.appendChild(mk("p","",a.desc));
+ if(a.apk){const l=mk("a","btn","⬇ "+t("dl"));l.href=a.apk;l.rel="noopener";l.setAttribute("download","");p.appendChild(l)}
+ if(a.site){const l=mk("a","btn o",t("visit"));l.href=a.site;l.target="_blank";l.rel="noopener";p.appendChild(l)}
+ if(owner&&!a.seed){const d=mk("button","btn d",t("del"));d.onclick=()=>delApp(a.id);p.appendChild(d)}
+ const c=mk("button","btn o",t("close"));c.onclick=closeDetail;p.appendChild(c);
+ $("#detail").classList.add("open");if(!re)history.pushState({d:1},"");
+}
+function closeDetail(){curId="";if($("#detail").classList.contains("open")){$("#dp").querySelectorAll("video").forEach(v=>v.pause());$("#dp").querySelectorAll("iframe").forEach(f=>f.src="about:blank");$("#detail").classList.remove("open")}}
+$("#dd").onclick=closeDetail;
+window.addEventListener("popstate",()=>{closeDetail();document.querySelectorAll(".sheet.show").forEach(s=>s.classList.remove("show"))});
+function show(id){$("#"+id).classList.add("show");history.pushState({s:1},"")}
+function hide(id){$("#"+id).classList.remove("show")}
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>hide(b.dataset.close));
+$("#setBtn").onclick=()=>show("settings");
+$("#themeBtn").onclick=()=>{theme=isDark()?"light":"dark";localStorage.setItem("theme",theme);applyTheme();applyLang()};
+$("#q").oninput=render;
+sysDark.onchange=()=>{if(theme==="auto")applyTheme()};
+function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("s");setTimeout(()=>e.classList.remove("s"),2200)}
+let idTok="",idExp=0,rt=L("rt")||"",offline=false;
+function jget(k,d){try{const v=JSON.parse(L(k));return v==null?d:v}catch(e){return d}}
+function jset(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function fromDoc(d){const f=d.fields||{},g=k=>f[k]&&f[k].stringValue||"";return{id:d.name.split("/").pop(),name:g("name"),desc:g("desc"),apk:g("apk"),site:g("site"),icon:g("icon"),video:g("video"),created:+((f.created&&f.created.integerValue)||0),images:((f.images&&f.images.arrayValue&&f.images.arrayValue.values)||[]).map(v=>v.stringValue)}}
+function isNew(id){const m=jget("newAt",{});return m[id]&&Date.now()-m[id]<5*864e5}
+function clearNew(id){const m=jget("newAt",{});if(m[id]){delete m[id];jset("newAt",m);render()}}
+function updateNew(list){const ids=list.map(a=>a.id);const seen=jget("seen",null);
+ if(seen===null){jset("seen",ids);return}
+ const m=jget("newAt",{});for(const k in m)if(Date.now()-m[k]>5*864e5)delete m[k];
+ const fresh=list.filter(a=>!seen.includes(a.id));fresh.forEach(a=>m[a.id]=Date.now());jset("newAt",m);
+ jset("seen",seen.concat(ids.filter(i=>!seen.includes(i))));
+ if(fresh.length){$("#ntcT").textContent=t("newn")+" "+fresh.map(a=>a.name).join("، ");$("#ntc").classList.add("show")}}
+$("#ntcX").onclick=()=>$("#ntc").classList.remove("show");
+function setOff(v){offline=v;$("#off").classList.toggle("show",v)}
+async function load(){try{const q=["name","desc","apk","site","icon","video","created"].map(f=>"mask.fieldPaths="+f).join("&");
+  const r=await fetch(DB+"/apps?pageSize=100&"+q);if(!r.ok)throw new Error("net");const j=await r.json();
+  remote=(j.documents||[]).map(fromDoc).sort((a,b)=>a.created-b.created);jset("cat",remote);setOff(false);updateNew(remote);render()}catch(e){setOff(true)}}
+async function fullDoc(id){try{const r=await fetch(DB+"/apps/"+id);if(!r.ok)return null;return fromDoc(await r.json())}catch(e){return null}}
+async function token(){if(idTok&&Date.now()<idExp-60000)return idTok;if(!rt)throw new Error("auth");
+ let r;try{r=await fetch("https://securetoken.googleapis.com/v1/token?key="+KEY,{method:"POST",headers:{"content-type":"application/x-www-form-urlencoded"},body:"grant_type=refresh_token&refresh_token="+encodeURIComponent(rt)})}catch(e){throw new Error("net")}
+ const j=await r.json().catch(()=>({}));if(!r.ok){if(r.status===400||r.status===401)throw new Error("auth");throw new Error("net")}
+ idTok=j.id_token;idExp=Date.now()+(+j.expires_in)*1000;rt=j.refresh_token;localStorage.setItem("rt",rt);return idTok}
+async function signIn(pw){let r;try{r=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key="+KEY,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:OWNER_EMAIL,password:pw,returnSecureToken:true})})}catch(e){throw new Error("net")}
+ const j=await r.json().catch(()=>({}));if(!r.ok){if(r.status===400)throw new Error("auth");throw new Error("net")}
+ idTok=j.idToken;idExp=Date.now()+(+j.expiresIn)*1000;rt=j.refreshToken;localStorage.setItem("rt",rt)}
+function setOwner(v){owner=v;applyLang();render();$("#ownForm").style.display="none"}
+$("#ownBtn").onclick=()=>{if(owner){rt="";idTok="";localStorage.removeItem("rt");setOwner(false)}else{$("#ownForm").style.display="block";$("#ownPass").focus()}};
+$("#ownGo").onclick=async()=>{const n=$("#ownNote");n.className="note";n.textContent="…";const p=$("#ownPass").value;
+ try{await signIn(p);$("#ownPass").value="";n.textContent="";setOwner(true);toast(t("ok"))}catch(e){n.className="note err";n.textContent=e.message==="auth"?t("wrong"):t("neterr")}};
+$("#offRetry").onclick=load;addEventListener("online",load);addEventListener("offline",()=>setOff(true));
+let defer=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();defer=e;$("#instRow").style.display="";$("#extra").style.display=""});
+$("#instBtn").onclick=async()=>{if(!defer)return;defer.prompt();await defer.userChoice.catch(()=>{});defer=null;$("#instRow").style.display="none"};
+addEventListener("appinstalled",()=>{$("#instRow").style.display="none"});
+if(STORE_APK){$("#storeRow").style.display="";$("#extra").style.display="";$("#storeBtn").onclick=()=>{location.href=STORE_APK}}
+$("#iconFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=c.height=192;const x=c.getContext("2d");const s=Math.min(img.width,img.height);x.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,192,192);iconData=c.toDataURL("image/png");if(iconData.length>60000)iconData=c.toDataURL("image/jpeg",.85);const b=$("#upBox");b.style.backgroundImage="url("+iconData+")";b.firstElementChild.style.display="none"};img.src=URL.createObjectURL(f)};
+let imgF=[];
+function chips(){const m=$("#imgChips");m.textContent="";imgF.forEach((f,k)=>{const c=mk("div","chip");const im=new Image();im.src=f.url;c.appendChild(im);const x=mk("button","","✕");x.onclick=()=>{imgF.splice(k,1);chips()};c.appendChild(x);m.appendChild(c)})}
+$("#imgFiles").onchange=e=>{const n=$("#pubNote");n.className="note";n.textContent="";for(const f of e.target.files){if(imgF.length>=5){n.className="note err";n.textContent=t("maximg");break}imgF.push({file:f,url:URL.createObjectURL(f)})}e.target.value="";chips()};
+function shrink(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f);const im=new Image();im.onload=()=>{let k=Math.min(1,960/Math.max(im.width,im.height)),q=.72,out="";
+ for(let n=0;n<8;n++){const c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);out=c.toDataURL("image/jpeg",q);if(out.length<125000)break;if(q>.5)q-=.07;else k*=.85}
+ URL.revokeObjectURL(u);res(out)};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("img"))};im.src=u})}
+function bar(p){const b=$("#bar");b.style.display=p==null?"none":"block";if(p!=null)b.firstElementChild.style.width=Math.round(p*100)+"%"}
+const S=v=>({stringValue:String(v||"")});
+$("#pubBtn").onclick=async()=>{const n=$("#pubNote"),btn=$("#pubBtn");n.className="note";const name=$("#nName").value.trim();
+ if(!name){n.className="note err";n.textContent=t("needname");return}
+ const apk=$("#nApk").value.trim(),site=$("#nSite").value.trim(),vid=$("#nVid").value.trim();
+ if([apk,site,vid].some(u=>u&&!/^https?:\/\//i.test(u))){n.className="note err";n.textContent=t("badurl");return}
+ btn.disabled=true;n.textContent=t("pubing");
+ try{
+  const imgs=[];for(let k=0;k<imgF.length;k++){n.textContent=t("upimg")+" "+(k+1)+"/"+imgF.length;bar((k+.5)/imgF.length);imgs.push(await shrink(imgF[k].file))}
+  const size=imgs.join("").length+iconData.length+$("#nDesc").value.length*3;if(size>900000){n.className="note err";n.textContent=t("toolarge");bar(null);btn.disabled=false;return}
+  n.textContent=t("pubing");bar(1);
+  const tk=await token();
+  const body={fields:{name:S(name),desc:S($("#nDesc").value),apk:S(apk),site:S(site),icon:S(iconData),video:S(vid),images:{arrayValue:{values:imgs.map(S)}},created:{integerValue:String(Date.now())}}};
+  const r=await fetch(DB+"/apps",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+tk},body:JSON.stringify(body)});
+  if(r.ok){const d=await r.json();const sn=jget("seen",null);if(sn){sn.push(d.name.split("/").pop());jset("seen",sn)}
+   ["#nName","#nDesc","#nApk","#nSite","#nVid"].forEach(s=>$(s).value="");iconData="";imgF=[];chips();const b=$("#upBox");b.style.backgroundImage="";b.firstElementChild.style.display="";n.textContent="";hide("create");toast(t("pubd"));await load()}
+  else{n.className="note err";n.textContent=(r.status===401||r.status===403)?t("noperm"):t("neterr")}
+ }catch(e){n.className="note err";n.textContent=e.message==="auth"?t("wrong"):(e.message==="img"?t("imgfail"):t("neterr"))}
+ bar(null);btn.disabled=false};
+async function delApp(id){if(!confirm(t("confirmdel")))return;try{const tk=await token();const r=await fetch(DB+"/apps/"+id,{method:"DELETE",headers:{authorization:"Bearer "+tk}});if(r.ok){closeDetail();await load()}else toast(t("neterr"))}catch(e){toast(t("neterr"))}}
+(async()=>{applyTheme();applyLang();remote=jget("cat",[]);if(rt)owner=true;applyLang();render();
+ if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+ await load();
+ if(rt){try{await token()}catch(e){if(e.message==="auth"){rt="";localStorage.removeItem("rt");setOwner(false)}}}})();
+</script>
+</body>
+</html>
