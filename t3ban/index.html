@@ -124,7 +124,7 @@ h2.t{font-size:18px;font-weight:900;text-align:center;margin-bottom:12px}
 /* splash */
 #splash{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;
   background:#0d2a33 url(splash.jpg) center/cover no-repeat;transition:opacity .5s}
-#splash:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,26,32,.55),rgba(4,26,32,.72));pointer-events:none}
+#splash:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,26,32,.22),rgba(4,26,32,.55));pointer-events:none}
 #splash>*{position:relative;z-index:1}
 #splash .slogo{width:118px;height:118px;border-radius:28px;box-shadow:0 10px 30px rgba(0,30,40,.45);margin-bottom:16px}
 #splash .ring{width:104px;height:104px;border-radius:50%;border:3px solid rgba(61,220,255,.18);
@@ -172,9 +172,9 @@ h2.t{font-size:18px;font-weight:900;text-align:center;margin-bottom:12px}
 <canvas id="cv"></canvas>
 
 <div id="splash">
-  <img class="slogo" src="icon-192.png" alt="T3BAN.io">
-  <b>T3BAN.io</b>
-  <i>سناك أرينا</i>
+  <img class="slogo" src="icon-192.png" alt="" style="width:0;height:0;display:none">
+  <b style="display:none">T3BAN.io</b>
+  <i style="margin-top:auto;margin-bottom:6px;color:#cfeeff;text-shadow:0 1px 3px rgba(0,20,26,.8)">سناك أرينا</i>
   <div class="bar"><span></span></div>
   <div style="position:absolute;bottom:22px;font-size:10px;color:#4d5972">© 2026 7ADHM STUDIOS</div>
 </div>
