@@ -31,13 +31,13 @@ html,body{width:100%;height:100%;overflow:hidden;background:#06070d;color:#e9eef
 #lb{position:absolute;top:calc(8px + env(safe-area-inset-top));left:10px;width:152px;background:rgba(255,255,255,.82);
   border:1px solid rgba(18,90,105,.16);box-shadow:0 4px 14px rgba(6,50,60,.10);border-radius:14px;padding:6px 8px;backdrop-filter:blur(8px);font-size:11.5px}
 #lb h4{font-size:10px;font-weight:700;color:#5b7f8c;margin:1px 0 4px;line-height:1.5;letter-spacing:.5px;text-align:center}
-#lb ol{list-style:none}
+#lb ol{list-style:none;max-height:172px;overflow:hidden}
 #lb li{display:flex;justify-content:space-between;gap:6px;padding:1.5px 0;color:#1c4a57}
 #lb li.me{color:#0b7a45;font-weight:800}
 #lb li span:first-child{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #lb li span:last-child{flex:0 0 auto;color:#547f8b}
 #lb li.me span:last-child{color:#0b7a45}
-#feed{position:absolute;bottom:calc(112px + env(safe-area-inset-bottom));left:10px;width:150px;max-height:104px;overflow:hidden;font-size:11px;line-height:1.45;pointer-events:none}
+#feed{position:absolute;bottom:calc(118px + env(safe-area-inset-bottom));right:10px;left:auto;width:158px;max-height:78px;overflow:hidden;font-size:11px;line-height:1.4;pointer-events:none;text-align:right}
 #feed div{background:rgba(255,255,255,.82);border-radius:9px;padding:3px 8px;margin-bottom:4px;color:#1c4a57;animation:fin .25s ease-out}
 @keyframes fin{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
 #miniWrap{position:absolute;bottom:calc(10px + env(safe-area-inset-bottom));left:10px;width:92px;height:92px;
