@@ -144,6 +144,19 @@ h2.t{font-size:18px;font-weight:900;text-align:center;margin-bottom:12px}
   opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap;max-width:90vw}
 #toast.on{opacity:1}
 @media (min-width:700px){ .card{max-width:430px} .logo b{font-size:34px} }
+
+@media (max-height:480px){
+  .screen{padding:6px}
+  .card{padding:8px 10px}
+  .logo b{font-size:23px!important}
+  .logo i{display:none}
+  .mlogo{width:30px!important;height:30px!important;border-radius:9px!important;margin-bottom:2px!important}
+  .sk{width:34px!important;height:34px!important}
+  #skins{gap:3px!important}
+  .play{padding:9px!important;font-size:15px!important;margin-top:6px!important}
+  .coinrow{margin-bottom:5px!important;padding:4px!important}
+  .row{gap:6px!important}
+}
 </style>
 <style>
 #stick{position:fixed;left:calc(16px + env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;z-index:9;touch-action:none;background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.36),rgba(255,255,255,.15) 62%,rgba(12,90,104,.20));border:2px solid rgba(255,255,255,.55);box-shadow:0 6px 18px rgba(6,60,72,.18)}
