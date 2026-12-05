@@ -38,7 +38,7 @@ var CFG = {
   boostSpeed: 5.9,
   turn: 0.082,
   step: 6,
-  startMass: 24,
+  startMass: 40,
   botCount: 14,
   maxPts: 620
 };
@@ -150,7 +150,7 @@ function makeSnake(name, skinIdx, isPlayer, mass) {
     c1: sk.c1, c2: sk.c2, glow: sk.g, pt: sk.pt || 'stripe',
     x: Math.cos(a) * d, y: Math.sin(a) * d,
     angle: a, target: a, mass: mass || CFG.startMass,
-    boosting: false, alive: true, kills: 0,
+    boosting: false, alive: true, kills: 0, prot: isPlayer ? 150 : 0,
     path: [], aiTarget: null, aiTimer: ri(40), dash: 0, boostT: 0
   };
   for (var i = 0; i < 240; i++) {
@@ -288,6 +288,7 @@ function steerAI(s) {
 }
 
 function updateSnake(s) {
+  if (s.prot > 0) s.prot--;
   var diff = angDiff(s.target, s.angle);
   var maxT = CFG.turn * (s.boosting ? 0.82 : 1);
   s.angle += clamp(diff, -maxT, maxT);
@@ -422,12 +423,12 @@ function simulate() {
     s = G.snakes[i];
     if (!s.alive) continue;
     var dc = Math.hypot(s.x, s.y);
-    if (dc > CFG.worldR - radius(s) * 0.5) {
+    if (dc > CFG.worldR - radius(s) * 0.5 && s.prot <= 0) {
       if (s.isPlayer) { addFeed('خبطت في الحيطة'); playerDied(); }
       else { s.alive = false; G.respawns.push({ at: G.t + rnd(2, 5) }); }
       continue;
     }
-    var hit = bodyNear(s.x, s.y, radius(s) * 0.82, s);
+    var hit = s.prot > 0 ? null : bodyNear(s.x, s.y, radius(s) * 0.82, s);
     if (hit) { killSnake(s, hit.s); continue; }
     eatCheck(s);
   }
@@ -559,6 +560,13 @@ function drawSnakeBody(s, isPlayer) {
   if (Q.glow) {
     ctx.strokeStyle = hexA(s.glow, 0.55);
     ctx.lineWidth = 2;
+    ctx.stroke();
+  }
+  if (s.prot > 0) {
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, r + 10 + Math.sin(G.t * 8) * 3, 0, TAU);
+    ctx.strokeStyle = hexA(s.glow, 0.75);
+    ctx.lineWidth = 2.5;
     ctx.stroke();
   }
   var ea = s.angle, er = r * 0.42, eo = r * 0.44;
