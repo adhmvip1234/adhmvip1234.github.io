@@ -1,7 +1,7 @@
 {
- "versionCode": 6,
- "versionName": "1.5",
- "apk": "TimeLock-latest.apk",
- "sha256": "7778ad1eea55b840e354baa6e3b7b9f6ffaa2bd4d7a17691bf6a9ad8889d5d38",
- "notes": "Qafel 1.5"
+  "versionCode": 11,
+  "versionName": "1.10",
+  "apk": "Qafel-latest.apk",
+  "sha256": "e31f8e96be07146bed8a45c657a553aa402ef32a9cad68561e44fad05c7d0ef8",
+  "notes": "Qafel 1.10"
 }
