@@ -1,7 +1,7 @@
 {
-  "versionCode": 13,
-  "versionName": "1.12",
+  "versionCode": 14,
+  "versionName": "1.13",
   "apk": "Qafel-latest.apk",
-  "sha256": "6acdf8baae04324a9841f5dee357ad1a9f23df0f657166fa8f95934ccc7e8846",
-  "notes": "Qafel 1.12"
+  "sha256": "46ba50277fe44af514806a17bcb6de182d7ed710388d2ace3ce32868f4e792dc",
+  "notes": "Qafel 1.13"
 }
