@@ -208,7 +208,7 @@ function openDetail(a,re){curId=a.id;if(!re){clearNew(a.id);if(a.ov||!a.seed)ful
   (a.imgs||[]).forEach(u=>{const i=new Image();i.src=u;i.alt="";i.loading="lazy";g.appendChild(i)});
   p.appendChild(g);if(n>1){const c=mk("div","cnt","1 / "+n);p.appendChild(c);g.onscroll=()=>{const k=Math.round(Math.abs(g.scrollLeft)/(g.scrollWidth/n))+1;c.textContent=Math.min(k,n)+" / "+n}}}
  if(a.desc)p.appendChild(mk("p","",a.desc));
- if(a.apk){const l=mk("a","btn","⬇ "+t("dl"));l.href=a.apk;l.rel="noopener";l.setAttribute("download","");p.appendChild(l)}
+ if(a.apk){const l=mk("a","btn","⬇ "+t("dl"));l.href=a.apk;l.rel="noopener";const apkPage=l.origin===location.origin&&["/shadow-realms/apk.html","/car-destruction-arena/apk.html"].includes(l.pathname);if(!apkPage)l.setAttribute("download","");p.appendChild(l)}
  if(a.site){const l=mk("a","btn o",t("visit"));l.href=a.site;l.target="_blank";l.rel="noopener";p.appendChild(l)}
  if(owner){const e=mk("button","btn o",t("edit"));e.onclick=()=>editApp(a);p.appendChild(e);const d=mk("button","btn d",t("del"));d.onclick=()=>delApp(a);p.appendChild(d)}
  const c=mk("button","btn o",t("close"));c.onclick=closeDetail;p.appendChild(c);
@@ -259,13 +259,14 @@ let defer=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();def
 $("#instBtn").onclick=async()=>{if(!defer)return;defer.prompt();await defer.userChoice.catch(()=>{});defer=null;$("#instRow").style.display="none"};
 addEventListener("appinstalled",()=>{$("#instRow").style.display="none"});
 if(STORE_APK){$("#storeRow").style.display="";$("#extra").style.display="";$("#storeBtn").onclick=()=>{location.href=STORE_APK}}
-$("#iconFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=c.height=192;const x=c.getContext("2d");const s=Math.min(img.width,img.height);x.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,192,192);iconData=c.toDataURL("image/png");if(iconData.length>60000)iconData=c.toDataURL("image/jpeg",.85);const b=$("#upBox");b.style.backgroundImage="url("+iconData+")";b.firstElementChild.style.display="none"};img.src=URL.createObjectURL(f)};
+function encodeIcon(f){return new Promise((resolve,reject)=>{const img=new Image();const u=URL.createObjectURL(f);img.onload=()=>{URL.revokeObjectURL(u);try{const c=document.createElement("canvas");c.width=c.height=192;const x=c.getContext("2d");const s=Math.min(img.width,img.height);x.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,192,192);let out=c.toDataURL("image/png");if(out.length>60000)out=c.toDataURL("image/jpeg",.85);resolve(out)}catch(e){reject(e)}};img.onerror=()=>{URL.revokeObjectURL(u);reject(new Error("img"))};img.src=u})}
+$("#iconFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const out=await encodeIcon(f);if(e.target.files[0]===f){iconData=out;setIconBox(out)}}catch(_){const n=$("#pubNote");n.className="note err";n.textContent=t("imgfail")}};
 let imgF=[],editId=null,editCreated=0;
 function chips(){const m=$("#imgChips");m.textContent="";imgF.forEach((f,k)=>{const c=mk("div","chip");const im=new Image();im.src=f.url;c.appendChild(im);const x=mk("button","","✕");x.onclick=()=>{imgF.splice(k,1);chips()};c.appendChild(x);m.appendChild(c)})}
 $("#imgFiles").onchange=e=>{const n=$("#pubNote");n.className="note";n.textContent="";for(const f of e.target.files){if(imgF.length>=5){n.className="note err";n.textContent=t("maximg");break}imgF.push({file:f,url:URL.createObjectURL(f)})}e.target.value="";chips()};
 function setIconBox(u){const b=$("#upBox");b.style.backgroundImage=u?"url("+u+")":"";b.firstElementChild.style.display=u?"none":""}
 function setMode(){const ed=!!editId;const h=$("#create h2");h.dataset.t=ed?"editproj":"newproj";h.textContent=t(ed?"editproj":"newproj");const b=$("#pubBtn");b.dataset.t=ed?"save":"publish";b.textContent=t(ed?"save":"publish")}
-function resetForm(){editId=null;editCreated=0;["#nName","#nDesc","#nApk","#nSite","#nVid"].forEach(x=>$(x).value="");iconData="";imgF=[];chips();setIconBox("");$("#pubNote").textContent="";setMode()}
+function resetForm(){$("#iconFile").value="";editId=null;editCreated=0;["#nName","#nDesc","#nApk","#nSite","#nVid"].forEach(x=>$(x).value="");iconData="";imgF=[];chips();setIconBox("");$("#pubNote").textContent="";setMode()}
 async function editApp(a){resetForm();editId=a.id;editCreated=a.created||0;setMode();
  $("#nName").value=a.name||"";$("#nDesc").value=a.desc||"";$("#nApk").value=a.apk||"";$("#nSite").value=a.site||"";
  $("#nVid").value=a.video?new URL(a.video.src,location.href).href:"";
@@ -285,6 +286,7 @@ $("#pubBtn").onclick=async()=>{const n=$("#pubNote"),btn=$("#pubBtn");n.classNam
  if([apk,site,vid].some(u=>u&&!/^https?:\/\//i.test(u))){n.className="note err";n.textContent=t("badurl");return}
  btn.disabled=true;n.textContent=t("pubing");
  try{
+  const selectedIcon=$("#iconFile").files[0];if(selectedIcon)iconData=await encodeIcon(selectedIcon);
   const imgs=[];for(let k=0;k<imgF.length;k++){if(imgF[k].data){imgs.push(imgF[k].data);continue}n.textContent=t("upimg")+" "+(k+1)+"/"+imgF.length;bar((k+.5)/imgF.length);imgs.push(await shrink(imgF[k].file))}
   const size=imgs.join("").length+iconData.length+$("#nDesc").value.length*3;if(size>900000){n.className="note err";n.textContent=t("toolarge");bar(null);btn.disabled=false;return}
   n.textContent=t("pubing");bar(1);
