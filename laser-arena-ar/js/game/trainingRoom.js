@@ -1,8 +1,8 @@
 // TrainingRoom — the full 3D training arena: concrete floor, panel walls, pillars, crates,
 // server racks, ceiling pipes, neon strips and real lights. Also returns obstacle data used
 // by drone avoidance, player collision and shot raycasts.
-import * as THREE from '../vendor/three.module.js?b=20261216025711';
-import { roundedBox } from './weapon.js?b=20261216025711';
+import * as THREE from '../vendor/three.module.js?b=20261216025906';
+import { roundedBox } from './weapon.js?b=20261216025906';
 
 function concreteTexture(size) {
   const c = document.createElement('canvas');
@@ -111,6 +111,32 @@ export function buildTrainingRoom(scene, quality) {
     else strip.position.x += (w.pos[0] > 0 ? -0.2 : 0.2);
     group.add(strip);
   }
+
+  // wall signage (canvas texture, no external assets)
+  const signCanvas = document.createElement('canvas');
+  signCanvas.width = 1024; signCanvas.height = 256;
+  const sc = signCanvas.getContext('2d');
+  sc.fillStyle = '#050a12';
+  sc.fillRect(0, 0, 1024, 256);
+  sc.font = '900 120px "Segoe UI", Arial, sans-serif';
+  sc.textAlign = 'center';
+  sc.textBaseline = 'middle';
+  sc.shadowColor = '#33e1ff';
+  sc.shadowBlur = 28;
+  sc.fillStyle = '#bff4ff';
+  sc.fillText('LASER ARENA AR', 512, 108);
+  sc.shadowBlur = 0;
+  sc.font = '600 44px "Segoe UI", Arial, sans-serif';
+  sc.fillStyle = '#ff5c92';
+  sc.fillText('7ADHM STUDIOS  •  TRAINING DECK', 512, 196);
+  const signTex = new THREE.CanvasTexture(signCanvas);
+  signTex.colorSpace = THREE.SRGBColorSpace;
+  const sign = new THREE.Mesh(new THREE.PlaneGeometry(7.2, 1.8), new THREE.MeshBasicMaterial({ map: signTex, transparent: false }));
+  sign.position.set(0, 4.3, -D / 2 + 0.18);
+  group.add(sign);
+  const signLight = new THREE.PointLight(0x33e1ff, 6, 10, 2);
+  signLight.position.set(0, 4.0, -D / 2 + 1.2);
+  group.add(signLight);
 
   // floor arena markings
   const ringGeo = new THREE.RingGeometry(4.6, 4.75, 64);
