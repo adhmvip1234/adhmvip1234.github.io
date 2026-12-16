@@ -1,6 +1,6 @@
 // WeaponSystem (view model) — a detailed laser rifle built from real geometry, with recoil,
 // reload, heat glow and muzzle flash. Attached to the camera so it follows the view.
-import * as THREE from '../vendor/three.module.js?b=20261216025711';
+import * as THREE from '../vendor/three.module.js?b=20261216025906';
 
 function roundedRectShape(w, h, r) {
   const s = new THREE.Shape();
@@ -34,17 +34,17 @@ export class WeaponView {
     this.camera = camera;
     this.detail = detail === undefined ? 1 : detail;
     this.group = new THREE.Group();
-    this.group.position.set(0.2, -0.185, -0.62);
-    this.group.rotation.set(0, -0.06, 0.015);
-    this.group.scale.setScalar(0.86);
+    this.group.position.set(0.27, -0.235, -0.58);
+    this.group.rotation.set(0, -0.14, 0.02);
+    this.group.scale.setScalar(0.8);
     this.basePos = this.group.position.clone();
     this.baseRot = this.group.rotation.clone();
     this.camera.add(this.group);
 
     this.mats = {
-      metal: new THREE.MeshStandardMaterial({ color: 0x39424f, metalness: 0.92, roughness: 0.32, envMapIntensity: 1.1 }),
-      dark: new THREE.MeshStandardMaterial({ color: 0x141a24, metalness: 0.75, roughness: 0.48 }),
-      poly: new THREE.MeshStandardMaterial({ color: 0x1d2634, metalness: 0.15, roughness: 0.82 }),
+      metal: new THREE.MeshStandardMaterial({ color: 0x4b586b, metalness: 0.9, roughness: 0.34, envMapIntensity: 0.55 }),
+      dark: new THREE.MeshStandardMaterial({ color: 0x232c3b, metalness: 0.75, roughness: 0.42, envMapIntensity: 0.5 }),
+      poly: new THREE.MeshStandardMaterial({ color: 0x2c3648, metalness: 0.2, roughness: 0.78, envMapIntensity: 0.4 }),
       glow: new THREE.MeshStandardMaterial({ color: 0x0a1a22, emissive: 0x33e1ff, emissiveIntensity: 1.15, metalness: 0.4, roughness: 0.35 }),
       lens: new THREE.MeshStandardMaterial({ color: 0x061018, emissive: 0x33e1ff, emissiveIntensity: 1.1, metalness: 0.9, roughness: 0.12, envMapIntensity: 0.5 })
     };
