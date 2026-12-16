@@ -1,6 +1,6 @@
 // WeaponSystem (view model) — a detailed laser rifle built from real geometry, with recoil,
 // reload, heat glow and muzzle flash. Attached to the camera so it follows the view.
-import * as THREE from '../vendor/three.module.js';
+import * as THREE from '../vendor/three.module.js?b=20261216025711';
 
 function roundedRectShape(w, h, r) {
   const s = new THREE.Shape();
@@ -45,8 +45,8 @@ export class WeaponView {
       metal: new THREE.MeshStandardMaterial({ color: 0x39424f, metalness: 0.92, roughness: 0.32, envMapIntensity: 1.1 }),
       dark: new THREE.MeshStandardMaterial({ color: 0x141a24, metalness: 0.75, roughness: 0.48 }),
       poly: new THREE.MeshStandardMaterial({ color: 0x1d2634, metalness: 0.15, roughness: 0.82 }),
-      glow: new THREE.MeshStandardMaterial({ color: 0x0a1a22, emissive: 0x33e1ff, emissiveIntensity: 2.2, metalness: 0.4, roughness: 0.3 }),
-      lens: new THREE.MeshStandardMaterial({ color: 0x061018, emissive: 0x33e1ff, emissiveIntensity: 1.4, metalness: 0.9, roughness: 0.1 })
+      glow: new THREE.MeshStandardMaterial({ color: 0x0a1a22, emissive: 0x33e1ff, emissiveIntensity: 1.15, metalness: 0.4, roughness: 0.35 }),
+      lens: new THREE.MeshStandardMaterial({ color: 0x061018, emissive: 0x33e1ff, emissiveIntensity: 1.1, metalness: 0.9, roughness: 0.12, envMapIntensity: 0.5 })
     };
 
     this.root = new THREE.Group();
@@ -169,7 +169,7 @@ export class WeaponView {
     root.add(stock);
     const cell = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.09, 12), M.glow);
     cell.rotation.z = Math.PI / 2;
-    cell.position.set(0, 0.03, 0.22);
+    cell.position.set(0, 0.03, 0.13);
     root.add(cell);
 
     // cable
@@ -296,7 +296,7 @@ export class WeaponView {
 
     // heat glow
     const heatK = Math.min(1, this.heat);
-    this.mats.glow.emissiveIntensity = 1.6 + heatK * 3.4 + Math.sin(performance.now() * 0.006) * 0.15 * (1 - heatK);
+    this.mats.glow.emissiveIntensity = 0.9 + heatK * 3.0 + Math.sin(performance.now() * 0.006) * 0.15 * (1 - heatK);
     if (this.def && this.def.color !== undefined) {
       // colour shifts toward red as the weapon overheats
       const base = new THREE.Color(this.def.color);
