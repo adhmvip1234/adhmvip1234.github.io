@@ -1,6 +1,6 @@
 // PlayerController — first-person movement and look for desktop (pointer lock + WASD)
 // and touch devices (virtual stick + drag look).
-import * as THREE from '../vendor/three.module.js';
+import * as THREE from '../vendor/three.module.js?b=20261216025711';
 
 export class PlayerController {
   constructor(camera, dom, opts) {
