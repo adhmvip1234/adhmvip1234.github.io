@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#05070f">
+<meta name="description" content="LASER ARENA AR — لعبة تصويب ليزر ثلاثية الأبعاد مع وضع واقع معزز. 7ADHM STUDIOS">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>LASER ARENA AR</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="gl"></canvas>
+
+  <!-- ============ HUD ============ -->
+  <div id="hud" class="hidden">
+    <div id="crosshair"><span class="ch ch-t"></span><span class="ch ch-b"></span><span class="ch ch-l"></span><span class="ch ch-r"></span><span class="ch-dot"></span></div>
+    <div id="hitmarker"></div>
+
+    <div class="hud-top">
+      <div class="hud-chip"><span class="lbl" data-i18n="hud.score">النقاط</span><b id="hud-score">0</b></div>
+      <div class="hud-chip center"><span class="lbl" data-i18n="hud.wave">الموجة</span><b id="hud-wave">1</b></div>
+      <div class="hud-chip"><span class="lbl" data-i18n="hud.enemies">أعداء</span><b id="hud-enemies">0</b></div>
+      <button id="btn-pause" class="icon-btn" data-i18n-aria="hud.pause" aria-label="إيقاف">II</button>
+    </div>
+
+    <div class="hud-left">
+      <div class="bar-row">
+        <span class="bar-lbl" data-i18n="hud.health">الصحة</span>
+        <div class="bar"><i id="bar-health"></i></div>
+        <b id="txt-health">100</b>
+      </div>
+      <div class="bar-row">
+        <span class="bar-lbl" data-i18n="hud.shield">الدرع</span>
+        <div class="bar shield"><i id="bar-shield"></i></div>
+        <b id="txt-shield">50</b>
+      </div>
+      <div class="bar-row heat">
+        <span class="bar-lbl" data-i18n="hud.heat">الحرارة</span>
+        <div class="bar heat"><i id="bar-heat"></i></div>
+      </div>
+    </div>
+
+    <div class="hud-right">
+      <div id="weapon-name">PULSE RIFLE</div>
+      <div id="ammo"><b id="ammo-mag">30</b><span>/</span><span id="ammo-reserve">∞</span></div>
+      <div id="reload-hint" class="hidden" data-i18n="hud.reloading">جارٍ التلقيم…</div>
+    </div>
+
+    <div class="hud-bottom">
+      <div id="joystick" class="touch-only"><i></i></div>
+      <div class="touch-buttons touch-only">
+        <button id="btn-reload" class="tbtn small" data-i18n="hud.reload">تلقيم</button>
+        <button id="btn-fire" class="tbtn fire" data-i18n="hud.fire">إطلاق</button>
+      </div>
+    </div>
+
+    <div id="wave-banner" class="hidden"><span id="wave-banner-text"></span></div>
+    <div id="toast" class="hidden"></div>
+    <div id="damage-vignette"></div>
+    <div id="fps" class="hidden"></div>
+  </div>
+
+  <!-- ============ MAIN MENU ============ -->
+  <div id="menu" class="screen">
+    <div class="brand">
+      <h1 class="logo">LASER<span>ARENA</span>AR</h1>
+      <p class="tagline" data-i18n="menu.tagline">لعبة تصويب ليزر بالواقع المعزز — 7ADHM STUDIOS</p>
+    </div>
+    <div class="menu-actions">
+      <button id="btn-play" class="btn primary" data-i18n="menu.play">ابدأ المعركة</button>
+      <button id="btn-ar" class="btn ar" data-i18n="menu.ar">وضع الواقع المعزز</button>
+      <div class="menu-row">
+        <button id="btn-shop" class="btn ghost" data-i18n="menu.shop">المتجر</button>
+        <button id="btn-settings" class="btn ghost" data-i18n="menu.settings">الإعدادات</button>
+        <button id="btn-profile" class="btn ghost" data-i18n="menu.profile">الملف</button>
+      </div>
+      <div class="menu-stats">
+        <span><b id="stat-level">1</b> <em data-i18n="menu.level">مستوى</em></span>
+        <span><b id="stat-coins">0</b> <em data-i18n="menu.coins">كوينز</em></span>
+        <span><b id="stat-best">0</b> <em data-i18n="menu.best">أعلى موجة</em></span>
+      </div>
+    </div>
+    <div class="lang-switch">
+      <button id="btn-lang" class="mini">EN</button>
+      <button id="btn-help" class="mini" data-i18n="menu.help">التحكم</button>
+    </div>
+  </div>
+
+  <!-- ============ SHOP ============ -->
+  <div id="shop" class="screen hidden">
+    <header class="screen-head">
+      <h2 data-i18n="shop.title">المتجر</h2>
+      <div class="coins"><b id="shop-coins">0</b> <em data-i18n="menu.coins">كوينز</em></div>
+      <button class="close" data-close="shop">✕</button>
+    </header>
+    <div class="tabs">
+      <button class="tab active" data-tab="weapons" data-i18n="shop.weapons">الأسلحة</button>
+      <button class="tab" data-tab="upgrades" data-i18n="shop.upgrades">التطوير</button>
+      <button class="tab" data-tab="skins" data-i18n="shop.skins">السكنات</button>
+      <button class="tab" data-tab="boosts" data-i18n="shop.boosts">التعزيزات</button>
+    </div>
+    <div id="shop-body" class="shop-body"></div>
+  </div>
+
+  <!-- ============ SETTINGS ============ -->
+  <div id="settings" class="screen hidden">
+    <header class="screen-head">
+      <h2 data-i18n="settings.title">الإعدادات</h2>
+      <button class="close" data-close="settings">✕</button>
+    </header>
+    <div class="settings-body" id="settings-body"></div>
+  </div>
+
+  <!-- ============ PROFILE ============ -->
+  <div id="profile" class="screen hidden">
+    <header class="screen-head">
+      <h2 data-i18n="profile.title">الملف الشخصي</h2>
+      <button class="close" data-close="profile">✕</button>
+    </header>
+    <div class="settings-body" id="profile-body"></div>
+  </div>
+
+  <!-- ============ PAUSE ============ -->
+  <div id="pause" class="screen hidden overlay">
+    <div class="panel">
+      <h2 data-i18n="pause.title">توقف مؤقت</h2>
+      <button id="btn-resume" class="btn primary" data-i18n="pause.resume">استمرار</button>
+      <button id="btn-pause-settings" class="btn ghost" data-i18n="menu.settings">الإعدادات</button>
+      <button id="btn-quit" class="btn ghost danger" data-i18n="pause.quit">خروج للمenu</button>
+    </div>
+  </div>
+
+  <!-- ============ RESULTS ============ -->
+  <div id="results" class="screen hidden overlay">
+    <div class="panel">
+      <h2 id="results-title" data-i18n="results.over">انتهت اللعبة</h2>
+      <div class="results-grid">
+        <div><em data-i18n="results.score">النقاط</em><b id="res-score">0</b></div>
+        <div><em data-i18n="results.wave">الموجة</em><b id="res-wave">0</b></div>
+        <div><em data-i18n="results.kills">قتلات</em><b id="res-kills">0</b></div>
+        <div><em data-i18n="results.coins">كوينز</em><b id="res-coins">0</b></div>
+      </div>
+      <div id="res-xp" class="xp-line"></div>
+      <button id="btn-retry" class="btn primary" data-i18n="results.retry">إعادة اللعب</button>
+      <button id="btn-to-menu" class="btn ghost" data-i18n="results.menu">القائمة الرئيسية</button>
+    </div>
+  </div>
+
+  <!-- ============ AR NOTICE ============ -->
+  <div id="ar-notice" class="screen hidden overlay">
+    <div class="panel">
+      <h2 data-i18n="ar.notice.title">وضع الواقع المعزز</h2>
+      <p id="ar-notice-text"></p>
+      <ul id="ar-notice-list" class="notice-list"></ul>
+      <button id="btn-ar-training" class="btn primary" data-i18n="ar.notice.training">العب وضع التدريب</button>
+      <button class="btn ghost" data-close="ar-notice" data-i18n="ar.notice.close">رجوع</button>
+    </div>
+  </div>
+
+  <!-- ============ HELP ============ -->
+  <div id="help" class="screen hidden overlay">
+    <div class="panel wide">
+      <h2 data-i18n="help.title">التحكم</h2>
+      <div class="help-grid" id="help-body"></div>
+      <button class="btn ghost" data-close="help" data-i18n="ar.notice.close">رجوع</button>
+    </div>
+  </div>
+
+  <!-- ============ AR HUD (dom-overlay) ============ -->
+  <div id="ar-hud" class="hidden">
+    <div id="ar-hint"></div>
+    <button id="btn-ar-place" class="btn primary hidden" data-i18n="ar.place">ثبّت الساحة هنا</button>
+    <div id="ar-scan-info"></div>
+  </div>
+
+  <div id="loading" class="screen">
+    <div class="loader">
+      <div class="logo small">LASER<span>ARENA</span>AR</div>
+      <div class="spinner"></div>
+      <p id="loading-text" data-i18n="loading.text">جارٍ التحميل…</p>
+    </div>
+  </div>
+
+  <div id="dev-credit" class="hidden">
+    <span>7ADHM STUDIOS</span>
+    <a href="https://wa.me/201097399624" target="_blank" rel="noopener">واتساب</a>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+<script>
+  window.__errors = [];
+  window.addEventListener('error', function (e) {
+    window.__errors.push(String(e.message) + ' @ ' + (e.filename || '') + ':' + (e.lineno || 0));
+  });
+  window.addEventListener('unhandledrejection', function (e) {
+    window.__errors.push('unhandled: ' + String(e.reason && e.reason.message ? e.reason.message : e.reason));
+  });
+  setTimeout(function () {
+    var el = document.getElementById('loading');
+    if (el && !window.__booted) {
+      document.getElementById('loading-text').textContent = 'التحميل بطيء… تأكد من اتصال الإنترنت مرة واحدة فقط.';
+    }
+  }, 12000);
+</script>
+</body>
+</html>
