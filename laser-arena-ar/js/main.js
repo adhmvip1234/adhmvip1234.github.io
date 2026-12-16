@@ -1,15 +1,15 @@
 // LASER ARENA AR — bootstrap, menus, game flow. 7ADHM STUDIOS / ادهم ياسر محمد
-import * as THREE from './vendor/three.module.js';
-import { SettingsManager } from './core/settings.js';
-import { SaveManager } from './core/save.js';
-import { AudioManager } from './core/audio.js';
-import { HapticsManager } from './core/haptics.js';
-import { QualityManager } from './core/quality.js';
-import { Engine } from './game/engine.js';
-import { ShowcaseScene, TrainingScene, ARScene } from './game/scenes.js';
-import { UI } from './ui/ui.js';
-import { setLang, lang } from './ui/i18n.js';
-import { ARManager } from './ar/arManager.js';
+import * as THREE from './vendor/three.module.js?b=20261216025711';
+import { SettingsManager } from './core/settings.js?b=20261216025711';
+import { SaveManager } from './core/save.js?b=20261216025711';
+import { AudioManager } from './core/audio.js?b=20261216025711';
+import { HapticsManager } from './core/haptics.js?b=20261216025711';
+import { QualityManager } from './core/quality.js?b=20261216025711';
+import { Engine } from './game/engine.js?b=20261216025711';
+import { ShowcaseScene, TrainingScene, ARScene } from './game/scenes.js?b=20261216025711';
+import { UI } from './ui/ui.js?b=20261216025711';
+import { setLang, lang } from './ui/i18n.js?b=20261216025711';
+import { ARManager } from './ar/arManager.js?b=20261216025711';
 
 const $ = (id) => document.getElementById(id);
 
