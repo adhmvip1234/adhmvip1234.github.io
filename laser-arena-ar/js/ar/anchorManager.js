@@ -1,6 +1,6 @@
 // AnchorManager — creates a real XR anchor for the battle arena, keeps it updated, and
 // reports when tracking is lost so the game can show a clear message instead of drifting.
-import * as THREE from '../vendor/three.module.js?b=20261216025711';
+import * as THREE from '../vendor/three.module.js?b=20261216025906';
 
 export class AnchorManager {
   constructor(session, referenceSpace, scene) {
