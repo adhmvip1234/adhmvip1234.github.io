@@ -74,19 +74,19 @@ a{color:var(--cyan)}
 .hud-chip b{font-size:clamp(14px,4vw,19px);color:#fff}
 .icon-btn{margin-inline-start:auto;width:42px;height:42px;border-radius:11px;background:rgba(6,12,24,.75);border:1px solid rgba(51,225,255,.25);color:var(--cyan);font-weight:900}
 
-.hud-left{position:absolute;left:10px;bottom:calc(96px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;width:min(42vw,220px)}
+.hud-left{position:absolute;left:10px;bottom:calc(96px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:7px;width:min(46vw,240px);background:rgba(5,10,20,.42);padding:8px 10px;border-radius:12px;border:1px solid rgba(51,225,255,.12)}
 .bar-row{display:flex;align-items:center;gap:7px;font-size:10px;color:var(--muted)}
-.bar-lbl{width:34px;text-align:start}
+.bar-lbl{width:38px;text-align:start;font-size:10.5px}
 .bar{flex:1;height:9px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;border:1px solid rgba(255,255,255,.08)}
 .bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#3ef08a,#8ef0c0);transition:width .12s linear}
 .bar.shield i{background:linear-gradient(90deg,#33e1ff,#9af3ff)}
 .bar.heat{height:6px}
 .bar.heat i{background:linear-gradient(90deg,#ffd166,#ff2d78);width:0%}
-.bar-row b{width:26px;text-align:end;color:#dfeaff;font-size:10.5px}
+.bar-row b{width:32px;text-align:end;color:#dfeaff;font-size:11px;font-variant-numeric:tabular-nums}
 
-.hud-right{position:absolute;right:10px;bottom:calc(96px + env(safe-area-inset-bottom));text-align:end}
+.hud-right{position:absolute;right:10px;bottom:calc(96px + env(safe-area-inset-bottom));text-align:end;background:rgba(5,10,20,.42);padding:8px 12px;border-radius:12px;border:1px solid rgba(51,225,255,.12)}
 #weapon-name{font-size:10px;letter-spacing:.14em;color:var(--cyan);opacity:.9}
-#ammo{font-size:clamp(20px,6vw,30px);font-weight:900;line-height:1}
+#ammo{font-size:clamp(20px,6vw,30px);font-weight:900;line-height:1;direction:ltr}
 #ammo span{opacity:.55;font-size:.6em}
 #reload-hint{font-size:11px;color:var(--warn);margin-top:2px}
 
