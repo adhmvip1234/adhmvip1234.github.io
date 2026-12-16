@@ -1,7 +1,7 @@
 // DroneAI + drone models. Four enemy classes, each a multi-part model with spinning rotors,
 // red LEDs, health bar, damage flash, and its own behaviour.
-import * as THREE from '../vendor/three.module.js?b=20261216025711';
-import { roundedBox } from './weapon.js?b=20261216025711';
+import * as THREE from '../vendor/three.module.js?b=20261216025906';
+import { roundedBox } from './weapon.js?b=20261216025906';
 
 export const DRONE_TYPES = {
   scout: { hp: 58, speed: 3.0, radius: 0.42, range: 4.2, fireRate: 0, dmg: 0, score: 100, coins: 12, scale: 1 },
@@ -13,12 +13,12 @@ export const DRONE_TYPES = {
 const MATS = {};
 function mats() {
   if (MATS.carbon) return MATS;
-  MATS.carbon = new THREE.MeshStandardMaterial({ color: 0x232a36, metalness: 0.68, roughness: 0.42 });
-  MATS.armor = new THREE.MeshStandardMaterial({ color: 0x3d4757, metalness: 0.92, roughness: 0.24 });
+  MATS.carbon = new THREE.MeshStandardMaterial({ color: 0x39424f, metalness: 0.65, roughness: 0.4, envMapIntensity: 0.7 });
+  MATS.armor = new THREE.MeshStandardMaterial({ color: 0x5d6b80, metalness: 0.9, roughness: 0.26, envMapIntensity: 0.9 });
   MATS.dark = new THREE.MeshStandardMaterial({ color: 0x0e131b, metalness: 0.55, roughness: 0.6 });
   MATS.glass = new THREE.MeshStandardMaterial({ color: 0x08131c, metalness: 0.95, roughness: 0.08, envMapIntensity: 1.6 });
-  MATS.red = new THREE.MeshStandardMaterial({ color: 0x2a0308, emissive: 0xff2233, emissiveIntensity: 3.2, metalness: 0.3, roughness: 0.4 });
-  MATS.amber = new THREE.MeshStandardMaterial({ color: 0x2a1403, emissive: 0xffa22b, emissiveIntensity: 2.4, metalness: 0.3, roughness: 0.4 });
+  MATS.red = new THREE.MeshStandardMaterial({ color: 0x3a0409, emissive: 0xff3040, emissiveIntensity: 5.5, metalness: 0.3, roughness: 0.4 });
+  MATS.amber = new THREE.MeshStandardMaterial({ color: 0x3a1c05, emissive: 0xffb340, emissiveIntensity: 4.0, metalness: 0.3, roughness: 0.4 });
   MATS.blade = new THREE.MeshStandardMaterial({ color: 0x1b2230, metalness: 0.8, roughness: 0.35, transparent: true, opacity: 0.92 });
   return MATS;
 }
@@ -255,6 +255,11 @@ export class Drone {
     this.bar.visible = false;
     this.group.add(this.bar);
 
+    if (opts.lights && (type === 'heavy' || type === 'boss' || type === 'attack')) {
+      this.ledLight = new THREE.PointLight(0xff3040, type === 'boss' ? 6 : 2.6, type === 'boss' ? 7 : 3.5, 2);
+      this.ledLight.position.set(0, 0.05, -0.2);
+      this.group.add(this.ledLight);
+    }
     this._tmp = new THREE.Vector3();
     this._dir = new THREE.Vector3();
     this.vel = new THREE.Vector3();
