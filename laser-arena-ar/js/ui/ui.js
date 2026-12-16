@@ -1,6 +1,6 @@
 // UIManager — screens, HUD binding, shop, settings, profile, results. Pure DOM, no framework.
-import { t, lang, setLang } from './i18n.js?b=20261216030730';
-import { WEAPONS, UPGRADES, SKINS, BOOSTS, xpForLevel } from '../core/save.js?b=20261216030730';
+import { t, lang, setLang } from './i18n.js?b=20261216062755';
+import { WEAPONS, UPGRADES, SKINS, BOOSTS, xpForLevel } from '../core/save.js?b=20261216062755';
 
 const $ = (id) => document.getElementById(id);
 
@@ -317,6 +317,24 @@ export class UI {
     wa.textContent = ar ? 'واتساب' : 'WhatsApp';
     credit.appendChild(wa);
     body.appendChild(credit);
+
+    // Android APK download (bundled copy of the same game, runs offline)
+    const apkRow = document.createElement('div');
+    apkRow.className = 'setting';
+    const apkLabel = document.createElement('label');
+    apkLabel.textContent = ar ? 'تطبيق أندرويد (APK)' : 'Android app (APK)';
+    const apkSub = document.createElement('span');
+    apkSub.className = 'sub';
+    apkSub.textContent = ar ? 'نسخة مثبتة على الموبايل وتشتغل بدون إنترنت' : 'Installs on the phone and runs offline';
+    apkLabel.appendChild(apkSub);
+    apkRow.appendChild(apkLabel);
+    const apkLink = document.createElement('a');
+    apkLink.className = 'buy';
+    apkLink.href = 'LaserArenaAR-v1.0.0.apk';
+    apkLink.setAttribute('download', 'LaserArenaAR-v1.0.0.apk');
+    apkLink.textContent = ar ? 'تحميل' : 'Download';
+    apkRow.appendChild(apkLink);
+    body.appendChild(apkRow);
 
     const reset = document.createElement('div');
     reset.className = 'setting';

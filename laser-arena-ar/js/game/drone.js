@@ -1,7 +1,7 @@
 // DroneAI + drone models. Four enemy classes, each a multi-part model with spinning rotors,
 // red LEDs, health bar, damage flash, and its own behaviour.
-import * as THREE from '../vendor/three.module.js?b=20261216030730';
-import { roundedBox } from './weapon.js?b=20261216030730';
+import * as THREE from '../vendor/three.module.js?b=20261216062755';
+import { roundedBox } from './weapon.js?b=20261216062755';
 
 export const DRONE_TYPES = {
   scout: { hp: 58, speed: 3.0, radius: 0.42, range: 4.2, fireRate: 0, dmg: 0, score: 100, coins: 12, scale: 1 },
