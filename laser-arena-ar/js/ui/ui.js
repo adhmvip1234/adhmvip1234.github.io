@@ -1,6 +1,6 @@
 // UIManager — screens, HUD binding, shop, settings, profile, results. Pure DOM, no framework.
-import { t, lang, setLang } from './i18n.js?b=20261216063311';
-import { WEAPONS, UPGRADES, SKINS, BOOSTS, xpForLevel } from '../core/save.js?b=20261216063311';
+import { t, lang, setLang } from './i18n.js?b=20261216063540';
+import { WEAPONS, UPGRADES, SKINS, BOOSTS, xpForLevel } from '../core/save.js?b=20261216063540';
 
 const $ = (id) => document.getElementById(id);
 
@@ -370,8 +370,8 @@ export class UI {
     apkRow.appendChild(apkLabel);
     const apkLink = document.createElement('a');
     apkLink.className = 'buy';
-    apkLink.href = 'LaserArenaAR-v1.0.0.apk';
-    apkLink.setAttribute('download', 'LaserArenaAR-v1.0.0.apk');
+    apkLink.href = 'LaserArenaAR-v1.0.1.apk';
+    apkLink.setAttribute('download', 'LaserArenaAR-v1.0.1.apk');
     apkLink.textContent = ar ? 'تحميل' : 'Download';
     apkRow.appendChild(apkLink);
     body.appendChild(apkRow);

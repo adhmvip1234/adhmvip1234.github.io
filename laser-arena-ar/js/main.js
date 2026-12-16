@@ -1,16 +1,16 @@
 // LASER ARENA AR — bootstrap, menus, game flow. 7ADHM STUDIOS / ادهم ياسر محمد
-import * as THREE from './vendor/three.module.js?b=20261216063311';
-import { SettingsManager } from './core/settings.js?b=20261216063311';
-import { SaveManager } from './core/save.js?b=20261216063311';
-import { AudioManager } from './core/audio.js?b=20261216063311';
-import { HapticsManager } from './core/haptics.js?b=20261216063311';
-import { QualityManager } from './core/quality.js?b=20261216063311';
-import { Engine } from './game/engine.js?b=20261216063311';
-import { ShowcaseScene, TrainingScene, ARScene } from './game/scenes.js?b=20261216063311';
-import { UI } from './ui/ui.js?b=20261216063311';
-import { setLang, lang } from './ui/i18n.js?b=20261216063311';
-import { ARManager } from './ar/arManager.js?b=20261216063311';
-import { Multiplayer } from './net/multiplayer.js?b=20261216063311';
+import * as THREE from './vendor/three.module.js?b=20261216063540';
+import { SettingsManager } from './core/settings.js?b=20261216063540';
+import { SaveManager } from './core/save.js?b=20261216063540';
+import { AudioManager } from './core/audio.js?b=20261216063540';
+import { HapticsManager } from './core/haptics.js?b=20261216063540';
+import { QualityManager } from './core/quality.js?b=20261216063540';
+import { Engine } from './game/engine.js?b=20261216063540';
+import { ShowcaseScene, TrainingScene, ARScene } from './game/scenes.js?b=20261216063540';
+import { UI } from './ui/ui.js?b=20261216063540';
+import { setLang, lang } from './ui/i18n.js?b=20261216063540';
+import { ARManager } from './ar/arManager.js?b=20261216063540';
+import { Multiplayer } from './net/multiplayer.js?b=20261216063540';
 
 const $ = (id) => document.getElementById(id);
 
@@ -121,7 +121,7 @@ async function joinRoom(code) {
     const map = {
       'room-not-found': tBoth('مفيش غرفة بالكود ده.', 'No room with that code.'),
       'bad-code': tBoth('الكود مش صحيح.', 'That code is not valid.'),
-      'timeout': tBoth('الغرفة مش بترد. جرّب تاني.', 'The room did not answer. Try again.'),
+      'timeout': tBoth('الغرفة مش بترد. غالباً الشبكة عندك بتمنع الاتصال المباشر بين الجهازين — جرّب شبكة تانية أو بيانات الموبايل.', 'The room did not answer. Your network is probably blocking the direct device-to-device connection - try another network or mobile data.'),
       'peerjs-missing': tBoth('مكتبة الاتصال مش محمّلة.', 'Network library not loaded.')
     };
     app.ui.mpStatus(map[e.message] || tBoth('فشل الاتصال: ' + e.message, 'Connection failed: ' + e.message), true);

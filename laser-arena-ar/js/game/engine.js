@@ -1,5 +1,5 @@
 // GameEngine — renderer, shared camera, world switching, main loop.
-import * as THREE from '../vendor/three.module.js?b=20261216063311';
+import * as THREE from '../vendor/three.module.js?b=20261216063540';
 
 export class Engine {
   constructor(canvas, settings, quality) {
