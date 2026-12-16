@@ -1,5 +1,5 @@
 /* LASER ARENA AR service worker — network-first so updates always land, cache as offline fallback */
-const VERSION = 'laser-arena-20261216025906';
+const VERSION = 'laser-arena-20261216030210';
 // Only the shell is precached; game modules are cached at runtime (network-first), so a new
 // build is picked up on the next load instead of waiting for a cache expiry.
 const ASSETS = [

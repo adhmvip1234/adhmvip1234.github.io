@@ -1,8 +1,8 @@
 // TrainingRoom — the full 3D training arena: concrete floor, panel walls, pillars, crates,
 // server racks, ceiling pipes, neon strips and real lights. Also returns obstacle data used
 // by drone avoidance, player collision and shot raycasts.
-import * as THREE from '../vendor/three.module.js?b=20261216025906';
-import { roundedBox } from './weapon.js?b=20261216025906';
+import * as THREE from '../vendor/three.module.js?b=20261216030210';
+import { roundedBox } from './weapon.js?b=20261216030210';
 
 function concreteTexture(size) {
   const c = document.createElement('canvas');
