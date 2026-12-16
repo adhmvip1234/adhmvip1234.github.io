@@ -1,6 +1,6 @@
 // RoomScanner — collects WebXR hit-test surfaces into a visible scan, and renders real
 // XR plane polygons when the browser exposes the plane-detection feature.
-import * as THREE from '../vendor/three.module.js?b=20261216063540';
+import * as THREE from '../vendor/three.module.js?b=20261216063711';
 
 export class RoomScanner {
   constructor(scene, opts) {
