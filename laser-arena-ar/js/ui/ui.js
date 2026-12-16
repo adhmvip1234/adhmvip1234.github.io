@@ -1,6 +1,6 @@
 // UIManager — screens, HUD binding, shop, settings, profile, results. Pure DOM, no framework.
-import { t, lang, setLang } from './i18n.js?b=20261216062755';
-import { WEAPONS, UPGRADES, SKINS, BOOSTS, xpForLevel } from '../core/save.js?b=20261216062755';
+import { t, lang, setLang } from './i18n.js?b=20261216063048';
+import { WEAPONS, UPGRADES, SKINS, BOOSTS, xpForLevel } from '../core/save.js?b=20261216063048';
 
 const $ = (id) => document.getElementById(id);
 
@@ -15,7 +15,7 @@ export class UI {
     this.onStartAR = deps.onStartAR || (() => {});
     this.onQuit = deps.onQuit || (() => {});
     this.onResume = deps.onResume || (() => {});
-    this.screens = ['menu', 'shop', 'settings', 'profile', 'pause', 'results', 'ar-notice', 'help'];
+    this.screens = ['menu', 'shop', 'settings', 'profile', 'pause', 'results', 'ar-notice', 'help', 'mp'];
     this.current = 'menu';
     this._hudCache = {};
     this._toastTimer = null;
@@ -50,6 +50,15 @@ export class UI {
     click('btn-settings', () => this.show('settings'));
     click('btn-profile', () => this.show('profile'));
     click('btn-help', () => this.show('help'));
+    click('btn-mp', () => { this.resetMp(); this.show('mp'); });
+    click('btn-host', () => { if (this.onHostRoom) this.onHostRoom(); });
+    click('btn-join', () => {
+      const inp = $('mp-input');
+      const code = inp ? inp.value.trim().toUpperCase() : '';
+      if (code.length < 4) { this.mpStatus('الكود لازم ٤ حروف على الأقل', true); return; }
+      if (this.onJoinRoom) this.onJoinRoom(code);
+    });
+    click('btn-mp-start', () => { if (this.onMpStart) this.onMpStart(); });
     click('btn-lang', () => {
       const next = lang() === 'ar' ? 'en' : 'ar';
       this.settings.set('lang', next);
@@ -199,6 +208,37 @@ export class UI {
       ul.appendChild(li);
     }
     this.show('ar-notice');
+  }
+
+  // ---------- multiplayer ----------
+  resetMp() {
+    const box = $('mp-code-box');
+    if (box) box.classList.add('hidden');
+    const st = $('mp-status');
+    if (st) st.textContent = '';
+    const start = $('btn-mp-start');
+    if (start) start.classList.add('hidden');
+    const inp = $('mp-input');
+    if (inp) inp.value = '';
+  }
+
+  mpStatus(text, isError) {
+    const st = $('mp-status');
+    if (!st) return;
+    st.textContent = text || '';
+    st.style.color = isError ? '#ff8a95' : '#9fe9ff';
+  }
+
+  mpShowCode(code) {
+    const box = $('mp-code-box');
+    const el = $('mp-code');
+    if (el) el.textContent = code;
+    if (box) box.classList.remove('hidden');
+  }
+
+  mpShowStart(show) {
+    const b = $('btn-mp-start');
+    if (b) b.classList.toggle('hidden', !show);
   }
 
   // ---------- menu ----------

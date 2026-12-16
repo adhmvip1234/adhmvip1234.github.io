@@ -1,7 +1,7 @@
 // DroneAI + drone models. Four enemy classes, each a multi-part model with spinning rotors,
 // red LEDs, health bar, damage flash, and its own behaviour.
-import * as THREE from '../vendor/three.module.js?b=20261216062755';
-import { roundedBox } from './weapon.js?b=20261216062755';
+import * as THREE from '../vendor/three.module.js?b=20261216063048';
+import { roundedBox } from './weapon.js?b=20261216063048';
 
 export const DRONE_TYPES = {
   scout: { hp: 58, speed: 3.0, radius: 0.42, range: 4.2, fireRate: 0, dmg: 0, score: 100, coins: 12, scale: 1 },
@@ -224,7 +224,7 @@ let nextId = 1;
 export class Drone {
   constructor(type, opts) {
     opts = opts || {};
-    this.id = 'drone-' + (nextId++);
+    this.id = opts.id || ('drone-' + (nextId++));
     this.type = type;
     this.def = DRONE_TYPES[type];
     this.detail = opts.detail === undefined ? 1 : opts.detail;
@@ -305,6 +305,31 @@ export class Drone {
 
   update(dt, ctx) {
     if (!this.alive) { this._updateDying(dt, ctx); return; }
+    if (this.mirror) {
+      // guest copy: position comes from the host, no local AI
+      if (this.targetPos) {
+        this.group.position.lerp(this.targetPos, Math.min(1, dt * 7));
+        const dir = this.targetPos.clone().sub(this.group.position);
+        if (dir.lengthSq() > 0.0004) {
+          const yaw = Math.atan2(dir.x, dir.z);
+          this.group.rotation.y += (yaw - this.group.rotation.y) * Math.min(1, dt * 4);
+        }
+      }
+      const spin = dt * 30;
+      for (let i = 0; i < this.rotors.length; i++) this.rotors[i].rotation.y += spin * (i % 2 ? 1 : -1);
+      if (this.group.userData.ringA) {
+        this.group.userData.ringA.rotation.z += dt * 0.7;
+        this.group.userData.ringB.rotation.z -= dt * 1.1;
+      }
+      if (this.flash > 0) {
+        this.flash -= dt;
+        const k = Math.max(0, this.flash / 0.12);
+        for (const l of this.leds) {
+          if (l.material && l.material.emissive) l.material.emissiveIntensity = 3.2 + k * 9;
+        }
+      }
+      return;
+    }
 
     const p = this.group.position;
     const player = ctx.playerPos;

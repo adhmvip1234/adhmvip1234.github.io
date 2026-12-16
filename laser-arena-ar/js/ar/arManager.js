@@ -1,9 +1,9 @@
 // ARManager — WebXR immersive-ar session, capability detection, hit-test reticle,
 // anchor placement, plane/depth features. Every capability is detected, never assumed.
-import * as THREE from '../vendor/three.module.js?b=20261216062755';
-import { RoomScanner } from './roomScanner.js?b=20261216062755';
-import { DepthManager } from './depthManager.js?b=20261216062755';
-import { AnchorManager } from './anchorManager.js?b=20261216062755';
+import * as THREE from '../vendor/three.module.js?b=20261216063048';
+import { RoomScanner } from './roomScanner.js?b=20261216063048';
+import { DepthManager } from './depthManager.js?b=20261216063048';
+import { AnchorManager } from './anchorManager.js?b=20261216063048';
 
 export class ARManager {
   constructor(engine, settings, callbacks) {

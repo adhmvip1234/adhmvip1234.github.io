@@ -1,15 +1,16 @@
 // LASER ARENA AR — bootstrap, menus, game flow. 7ADHM STUDIOS / ادهم ياسر محمد
-import * as THREE from './vendor/three.module.js?b=20261216062755';
-import { SettingsManager } from './core/settings.js?b=20261216062755';
-import { SaveManager } from './core/save.js?b=20261216062755';
-import { AudioManager } from './core/audio.js?b=20261216062755';
-import { HapticsManager } from './core/haptics.js?b=20261216062755';
-import { QualityManager } from './core/quality.js?b=20261216062755';
-import { Engine } from './game/engine.js?b=20261216062755';
-import { ShowcaseScene, TrainingScene, ARScene } from './game/scenes.js?b=20261216062755';
-import { UI } from './ui/ui.js?b=20261216062755';
-import { setLang, lang } from './ui/i18n.js?b=20261216062755';
-import { ARManager } from './ar/arManager.js?b=20261216062755';
+import * as THREE from './vendor/three.module.js?b=20261216063048';
+import { SettingsManager } from './core/settings.js?b=20261216063048';
+import { SaveManager } from './core/save.js?b=20261216063048';
+import { AudioManager } from './core/audio.js?b=20261216063048';
+import { HapticsManager } from './core/haptics.js?b=20261216063048';
+import { QualityManager } from './core/quality.js?b=20261216063048';
+import { Engine } from './game/engine.js?b=20261216063048';
+import { ShowcaseScene, TrainingScene, ARScene } from './game/scenes.js?b=20261216063048';
+import { UI } from './ui/ui.js?b=20261216063048';
+import { setLang, lang } from './ui/i18n.js?b=20261216063048';
+import { ARManager } from './ar/arManager.js?b=20261216063048';
+import { Multiplayer } from './net/multiplayer.js?b=20261216063048';
 
 const $ = (id) => document.getElementById(id);
 
@@ -50,6 +51,23 @@ async function boot() {
   app.ui.onPlace = () => { if (app.world && app.world.ar) app.world.ar.placeFromLastHit(); };
   app.ui.onSettingsClosed = () => { applyQuality(); };
 
+  app.net = new Multiplayer({
+    onStatus: (st) => handleNetStatus(st),
+    onWorld: (msg) => { const c = currentCombat(); if (c) c.applyRemoteWorld(msg); },
+    onEvent: (msg) => {
+      if (msg.t === 'hit') { const c = currentCombat(); if (c) c.applyRemoteHit(msg); }
+      if (msg.t === 'hello') { const c = currentCombat(); if (c) c._hudDirty = true; }
+    },
+    onClosed: () => {
+      app.ui.mpStatus(tBoth('الاتصال اتقطع. ارجع للغرفة وحاول تاني.', 'Connection closed. Go back and try again.'), true);
+      if (app.mode === 'training') quitToMenu();
+    }
+  });
+  app.netRole = null;
+  app.ui.onHostRoom = () => hostRoom();
+  app.ui.onJoinRoom = (code) => joinRoom(code);
+  app.ui.onMpStart = () => { if (app.netRole === 'host') startTraining(); };
+
   app.menu = new ShowcaseScene(app.engine);
   app.engine.setWorld(app.menu);
   app.engine.start();
@@ -77,6 +95,54 @@ async function boot() {
   exposeDebugApi();
 }
 
+async function hostRoom() {
+  if (!app.net.available) { app.ui.mpStatus(tBoth('مكتبة الاتصال مش محمّلة.', 'Network library not loaded.'), true); return; }
+  try {
+    const code = await app.net.host();
+    app.netRole = 'host';
+    app.ui.mpShowCode(code);
+    app.ui.mpStatus(tBoth('مستني صاحبك ينضم بالكود…', 'Waiting for your friend to join with the code…'));
+  } catch (e) {
+    app.netRole = null;
+    app.ui.mpStatus(tBoth('مش قادر أفتح غرفة (' + e.message + ')', 'Could not open a room (' + e.message + ')'), true);
+  }
+}
+
+async function joinRoom(code) {
+  if (!app.net.available) { app.ui.mpStatus(tBoth('مكتبة الاتصال مش محمّلة.', 'Network library not loaded.'), true); return; }
+  app.ui.mpStatus(tBoth('بجرّب أدخل الغرفة…', 'Connecting…'));
+  try {
+    await app.net.join(code);
+    app.netRole = 'guest';
+    app.ui.mpStatus(tBoth('اتصلنا! جاري بدء المعركة…', 'Connected! Starting…'));
+    setTimeout(() => startTraining(), 400);
+  } catch (e) {
+    app.netRole = null;
+    const map = {
+      'room-not-found': tBoth('مفيش غرفة بالكود ده.', 'No room with that code.'),
+      'bad-code': tBoth('الكود مش صحيح.', 'That code is not valid.'),
+      'timeout': tBoth('الغرفة مش بترد. جرّب تاني.', 'The room did not answer. Try again.'),
+      'peerjs-missing': tBoth('مكتبة الاتصال مش محمّلة.', 'Network library not loaded.')
+    };
+    app.ui.mpStatus(map[e.message] || tBoth('فشل الاتصال: ' + e.message, 'Connection failed: ' + e.message), true);
+  }
+}
+
+function handleNetStatus(st) {
+  if (!st) return;
+  if (st.state === 'connected') {
+    app.ui.mpStatus(tBoth('متصل — ' + (st.role === 'host' ? 'انت المضيف' : 'انت اللاعب التاني'), 'Connected'));
+    app.ui.mpShowStart(st.role === 'host');
+    if (st.role === 'guest') { app.ui.mpShowCode(st.code); }
+  } else if (st.state === 'waiting') {
+    app.ui.mpStatus(tBoth('مستني صاحبك…', 'Waiting for a friend…'));
+  } else if (st.state === 'closed') {
+    app.ui.mpStatus(tBoth('الغرفة اتقفلت.', 'Room closed.'), true);
+  } else if (st.state === 'error') {
+    app.ui.mpStatus(tBoth('خطأ في الاتصال: ' + st.message, 'Connection error: ' + st.message), true);
+  }
+}
+
 function currentCombat() {
   const w = app.engine && app.engine.world;
   return w && w.combat ? w.combat : null;
@@ -97,7 +163,9 @@ function skinColor() {
 function trainingDeps() {
   return {
     settings: app.settings, save: app.save, audio: app.audio, haptics: app.haptics, ui: app.ui,
-    skinColor: skinColor(), boosts: app.boosts, callbacks: {
+    skinColor: skinColor(), boosts: app.boosts,
+    net: app.netRole ? app.net : null, netRole: app.netRole,
+    callbacks: {
       onWave: (n, boss) => {
         app.ui.waveBanner(tBoth(`الموجة ${n}`, `WAVE ${n}`));
         if (boss) app.ui.toast(tBoth('زعيم قادم!', 'Boss incoming!'), 2600);
@@ -115,6 +183,7 @@ function trainingDeps() {
 function startTraining() {
   app.audio.resume();
   applyQuality();
+  if (!app.netRole) app.net.leave();
   app.boosts = app.save.consumeBoosts();
   const world = new TrainingScene(app.engine, trainingDeps());
   app.world = world;
@@ -197,6 +266,7 @@ function endMatch(data) {
 }
 
 function quitToMenu() {
+  if (app.net && app.net.role) { app.net.leave(); app.netRole = null; }
   app.engine.paused = false;
   app.mode = 'menu';
   app.ui.hideAll();

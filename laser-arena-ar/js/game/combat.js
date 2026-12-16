@@ -1,8 +1,8 @@
 // Combat — shared battle systems used by both the training arena and the AR arena:
 // wave manager, drone spawner, hit detection, projectiles, player health, score.
-import * as THREE from '../vendor/three.module.js?b=20261216062755';
-import { Drone, DRONE_TYPES } from './drone.js?b=20261216062755';
-import { WEAPON_DEFS } from './weapon.js?b=20261216062755';
+import * as THREE from '../vendor/three.module.js?b=20261216063048';
+import { Drone, DRONE_TYPES } from './drone.js?b=20261216063048';
+import { WEAPON_DEFS } from './weapon.js?b=20261216063048';
 
 export function waveComposition(n) {
   const list = [];
@@ -31,6 +31,10 @@ export class Combat {
     this.callbacks = opts.callbacks || {};
     this.weaponView = opts.weaponView || null;
     this.weaponId = opts.weaponId || 'pulse';
+    this.net = opts.net || null;
+    this.netRole = opts.netRole || null;
+    this._netTimer = 0;
+    this._remoteAvatar = null;
     this.skinColor = opts.skinColor || 0x33e1ff;
 
     this.drones = [];
@@ -100,6 +104,23 @@ export class Combat {
 
   start(boosts) {
     boosts = boosts || {};
+    if (this.netRole === 'guest') {
+      const st0 = this.save.stats();
+      this.player.maxHealth = 100;
+      this.player.health = 100;
+      this.player.maxShield = 50 + st0.bonusShield;
+      this.player.shield = this.player.maxShield;
+      this.player.alive = true;
+      this.player.regenDelay = 0;
+      this.ammo = this.magSize;
+      this.score = 0; this.kills = 0; this.coinsEarned = 0;
+      this.state = 'active';
+      this.spawnQueue = [];
+      this._clearDrones();
+      this._hudDirty = true;
+      if (this.callbacks.onState) this.callbacks.onState('running');
+      return;
+    }
     const st = this.save.stats();
     this.player.maxHealth = 100;
     this.player.health = boosts.repair ? 100 : 100;
@@ -210,7 +231,15 @@ export class Combat {
       if (c.dist > envDist) break;
       count++;
       hitAny = true;
-      const killed = c.drone.takeDamage(dmg, c.point, { effects: this.effects });
+      let killed = false;
+      if (this.netRole === 'guest' && this.net) {
+        // host owns drone health: report the hit and show local feedback only
+        this.net.send({ t: 'hit', i: c.drone.id, d: Math.round(dmg) });
+        c.drone.flash = 0.12;
+        if (this.effects) this.effects.spawnSparks(c.point, null, 10, new THREE.Color(0xffd7a0), 3.4);
+      } else {
+        killed = c.drone.takeDamage(dmg, c.point, { effects: this.effects });
+      }
       if (this.audio) this.audio.play('hit');
       if (killed) {
         killedAny = true;
@@ -337,6 +366,26 @@ export class Combat {
       this._hudDirty = true;
     }
 
+    // network: host broadcasts the arena, guest receives it
+    if (this.net && this.netRole === 'host' && this.net.connected) {
+      this._netTimer -= dt;
+      if (this._netTimer <= 0) {
+        this._netTimer = 0.1;
+        this.net.broadcastWorld({
+          w: this.wave, s: this.score, k: this.kills,
+          over: this.state === 'over',
+          drones: this.drones.filter((d) => d.enabled && d.alive).map((d) => ({
+            i: d.id, t: d.type, hp: Math.round(d.hp), mhp: Math.round(d.maxHp),
+            p: [+d.position.x.toFixed(2), +d.position.y.toFixed(2), +d.position.z.toFixed(2)]
+          }))
+        });
+      }
+    }
+    if (this.netRole === 'guest') {
+      this._updateGuest(dt);
+      return;
+    }
+
     // waves
     if (this.state === 'intermission') {
       this.intermission -= dt;
@@ -403,6 +452,60 @@ export class Combat {
         this.effects.spawnSparks(pos.clone(), null, 14, new THREE.Color(0xff6a4d), 3.2);
       }
     }
+  }
+
+  applyRemoteWorld(msg) {
+    if (!msg) return;
+    this.wave = msg.w || 1;
+    this.score = msg.s || 0;
+    const seen = new Set();
+    for (const d of (msg.drones || [])) {
+      seen.add(d.i);
+      let drone = this.drones.find((x) => x.id === d.i);
+      if (!drone) {
+        drone = new Drone(d.t, { scene: this.scene, detail: this.quality.preset.detail, id: d.i, lights: false });
+        drone.mirror = true;
+        drone.spawn(new THREE.Vector3(d.p[0], d.p[1], d.p[2]), 1);
+        this.drones.push(drone);
+      }
+      drone.targetPos = new THREE.Vector3(d.p[0], d.p[1], d.p[2]);
+      drone.hp = d.hp;
+      drone.maxHp = d.mhp || drone.maxHp;
+      const frac = Math.max(0, drone.hp / drone.maxHp);
+      drone.bar.visible = frac < 0.999;
+      drone.bar.scale.x = 0.62 * Math.max(0.08, frac);
+    }
+    for (const drone of this.drones) {
+      if (!seen.has(drone.id) && drone.alive) {
+        drone.alive = false;
+        drone.dying = 0.001;
+        this.effects.blast(drone.position.clone(), 1.4, 0xffb35c);
+        if (this.audio) { this.audio.play('explosion'); this.audio.removeEngine(drone.id); }
+      }
+    }
+    this.drones = this.drones.filter((d) => d.enabled);
+    if (msg.over && this.state !== 'over') this._gameOver();
+    this._hudDirty = true;
+  }
+
+  applyRemoteHit(msg) {
+    if (!msg || !msg.i) return;
+    const drone = this.drones.find((d) => d.id === msg.i && d.alive);
+    if (!drone) return;
+    const dmg = Math.max(1, Math.min(200, Number(msg.d) || 10));
+    const killed = drone.takeDamage(dmg, drone.position.clone(), { effects: this.effects });
+    if (killed) this._onDroneKilled(drone, drone.position.clone());
+  }
+
+  _updateGuest(dt) {
+    const ctx = { playerPos: this.camera.position };
+    const dctx = this._droneCtx(ctx);
+    for (const d of this.drones) {
+      if (!d.enabled) continue;
+      d.update(dt, dctx);
+      if (this.audio) this.audio.updateEngine(d.id, d.position, d.alive);
+    }
+    this._updateProjectiles(dt, ctx);
   }
 
   setTrigger(v) {

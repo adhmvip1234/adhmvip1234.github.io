@@ -13,6 +13,14 @@
 <link rel="icon" href="icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="css/style.css">
+<style>
+.mp-note{font-size:12.5px;color:#bcd3e8;line-height:1.7;margin:0 0 6px}
+.mp-code{display:flex;align-items:center;justify-content:center;gap:12px;padding:14px;border-radius:14px;background:rgba(51,225,255,.08);border:1px solid rgba(51,225,255,.3)}
+.mp-code b{font-size:26px;letter-spacing:.22em;color:#9af3ff}
+.mp-join{display:flex;gap:8px}
+.mp-join input{flex:1;padding:13px 14px;border-radius:12px;border:1px solid rgba(51,225,255,.3);background:rgba(6,12,24,.8);color:#fff;font-size:16px;text-align:center;letter-spacing:.2em;text-transform:uppercase}
+.mp-status{font-size:12.5px;color:#9fe9ff;min-height:18px;margin:0}
+</style>
 </head>
 <body>
 <div id="app">
@@ -76,6 +84,7 @@
     <div class="menu-actions">
       <button id="btn-play" class="btn primary" data-i18n="menu.play">ابدأ المعركة</button>
       <button id="btn-ar" class="btn ar" data-i18n="menu.ar">وضع الواقع المعزز</button>
+      <button id="btn-mp" class="btn ghost" data-i18n="menu.mp">لعب مع صديق</button>
       <div class="menu-row">
         <button id="btn-shop" class="btn ghost" data-i18n="menu.shop">المتجر</button>
         <button id="btn-settings" class="btn ghost" data-i18n="menu.settings">الإعدادات</button>
@@ -90,6 +99,28 @@
     <div class="lang-switch">
       <button id="btn-lang" class="mini">EN</button>
       <button id="btn-help" class="mini" data-i18n="menu.help">التحكم</button>
+    </div>
+  </div>
+
+  <!-- ============ MULTIPLAYER ============ -->
+  <div id="mp" class="screen hidden">
+    <header class="screen-head">
+      <h2 data-i18n="mp.title">لعب مع صديق</h2>
+      <button class="close" data-close="mp">✕</button>
+    </header>
+    <div class="panel wide">
+      <p class="mp-note" data-i18n="mp.note">الغرفة بينك وبين صاحبك عن طريق كود. واحد يعمل غرفة ويبعت الكود للتاني.</p>
+      <button id="btn-host" class="btn primary" data-i18n="mp.host">إنشاء غرفة</button>
+      <div id="mp-code-box" class="mp-code hidden">
+        <span data-i18n="mp.code">كود الغرفة</span>
+        <b id="mp-code">-----</b>
+      </div>
+      <div class="mp-join">
+        <input id="mp-input" maxlength="8" autocomplete="off" placeholder="كود الغرفة" />
+        <button id="btn-join" class="btn" data-i18n="mp.join">انضم</button>
+      </div>
+      <p id="mp-status" class="mp-status"></p>
+      <button id="btn-mp-start" class="btn primary hidden" data-i18n="mp.start">ابدأ المعركة</button>
     </div>
   </div>
 
@@ -194,7 +225,8 @@
   </div>
 </div>
 
-<script type="module" src="js/main.js?b=20261216062755"></script>
+<script src="js/vendor/peerjs.min.js"></script>
+<script type="module" src="js/main.js?b=20261216063048"></script>
 <script>
   window.__errors = [];
   window.addEventListener('error', function (e) {

@@ -1,12 +1,12 @@
 // Scenes — menu showcase, the 3D training arena, and the WebXR AR arena.
-import * as THREE from '../vendor/three.module.js?b=20261216062755';
-import { buildTrainingRoom } from './trainingRoom.js?b=20261216062755';
-import { Effects } from './effects.js?b=20261216062755';
-import { WeaponView } from './weapon.js?b=20261216062755';
-import { Combat } from './combat.js?b=20261216062755';
-import { PlayerController } from './player.js?b=20261216062755';
-import { buildDroneModel } from './drone.js?b=20261216062755';
-import { ARManager } from '../ar/arManager.js?b=20261216062755';
+import * as THREE from '../vendor/three.module.js?b=20261216063048';
+import { buildTrainingRoom } from './trainingRoom.js?b=20261216063048';
+import { Effects } from './effects.js?b=20261216063048';
+import { WeaponView } from './weapon.js?b=20261216063048';
+import { Combat } from './combat.js?b=20261216063048';
+import { PlayerController } from './player.js?b=20261216063048';
+import { buildDroneModel } from './drone.js?b=20261216063048';
+import { ARManager } from '../ar/arManager.js?b=20261216063048';
 
 // ---------------------------------------------------------------- showcase
 export class ShowcaseScene {
@@ -106,9 +106,12 @@ export class TrainingScene {
       scene: this.scene, camera: engine.camera, effects: this.effects,
       audio: deps.audio, haptics: deps.haptics, quality: engine.quality, save: deps.save,
       weaponView: this.weaponView, weaponId: deps.save.data.selectedWeapon || 'pulse',
-      callbacks: deps.callbacks || {}
+      callbacks: deps.callbacks || {},
+      net: deps.net || null, netRole: deps.netRole || null
     });
     this.combat.configure(this.room);
+    this._netTimer = 0;
+    this.remoteAvatar = null;
 
     this.player = new PlayerController(engine.camera, engine.canvas, {
       settings: deps.settings, colliders: this.room.colliders, bounds: this.room.bounds
@@ -123,6 +126,19 @@ export class TrainingScene {
     this.player.reset(new THREE.Vector3(0, 1.65, 10.2));
     this.player.setEnabled(true);
     this.combat.start(this.deps.boosts || {});
+    if (this.deps.net && this.deps.netRole) {
+      const avatar = new THREE.Group();
+      const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.22, 0.8, 6, 12), new THREE.MeshStandardMaterial({ color: 0x33e1ff, emissive: 0x0a3d4d, metalness: 0.7, roughness: 0.3 }));
+      body.position.y = 0.9;
+      avatar.add(body);
+      const ring = new THREE.Mesh(new THREE.RingGeometry(0.3, 0.42, 24), new THREE.MeshBasicMaterial({ color: 0xff2d78, transparent: true, opacity: 0.7, side: THREE.DoubleSide }));
+      ring.rotation.x = -Math.PI / 2;
+      ring.position.y = 0.02;
+      avatar.add(ring);
+      avatar.visible = false;
+      this.scene.add(avatar);
+      this.remoteAvatar = avatar;
+    }
     if (this.deps.audio) { this.deps.audio.resume(); this.deps.audio.startMusic(); }
   }
 
@@ -131,11 +147,24 @@ export class TrainingScene {
     this.combat.setTrigger(false);
     if (this.deps.audio) this.deps.audio.stopMusic();
     this.engine.camera.remove(this.weaponView.group);
+    if (this.remoteAvatar) { this.scene.remove(this.remoteAvatar); this.remoteAvatar = null; }
   }
 
   update(dt) {
     this.player.update(dt);
     this.combat.update(dt, { playerPos: this.engine.camera.position });
+    if (this.deps.net && this.deps.net.connected) {
+      this._netTimer = (this._netTimer || 0) - dt;
+      if (this._netTimer <= 0) {
+        this._netTimer = 0.1;
+        this.deps.net.sendPos(this.engine.camera.position, this.player.yaw);
+      }
+      const rp = this.deps.net.remotePos;
+      if (this.remoteAvatar && rp) {
+        this.remoteAvatar.visible = true;
+        this.remoteAvatar.position.lerp(new THREE.Vector3(rp[0], rp[1] - 1.65, rp[2]), Math.min(1, dt * 8));
+      }
+    }
     this.weaponView.update(dt, {
       heat: this.combat.heat, moving: this.player.moving,
       lookX: this.player.lookDelta.x, lookY: this.player.lookDelta.y
