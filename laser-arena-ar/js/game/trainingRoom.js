@@ -8,7 +8,7 @@ function concreteTexture(size) {
   const c = document.createElement('canvas');
   c.width = c.height = size;
   const ctx = c.getContext('2d');
-  ctx.fillStyle = '#1a2130';
+  ctx.fillStyle = '#39424f';
   ctx.fillRect(0, 0, size, size);
   for (let i = 0; i < size * 26; i++) {
     const x = Math.random() * size, y = Math.random() * size;
@@ -35,7 +35,7 @@ function panelTexture(size) {
   const c = document.createElement('canvas');
   c.width = c.height = size;
   const ctx = c.getContext('2d');
-  ctx.fillStyle = '#141b26';
+  ctx.fillStyle = '#2b3644';
   ctx.fillRect(0, 0, size, size);
   ctx.strokeStyle = 'rgba(120,160,200,.12)';
   ctx.lineWidth = 3;
@@ -67,11 +67,11 @@ export function buildTrainingRoom(scene, quality) {
   const wallTex = panelTexture(512);
   wallTex.repeat.set(4, 2);
 
-  const matFloor = new THREE.MeshStandardMaterial({ map: floorTex, color: 0x8f9bb0, metalness: 0.25, roughness: 0.78, envMapIntensity: 0.5 });
-  const matWall = new THREE.MeshStandardMaterial({ map: wallTex, color: 0x8896ab, metalness: 0.45, roughness: 0.6, envMapIntensity: 0.6 });
-  const matDark = new THREE.MeshStandardMaterial({ color: 0x1b2330, metalness: 0.6, roughness: 0.5 });
-  const matCrate = new THREE.MeshStandardMaterial({ color: 0x2c3a4d, metalness: 0.55, roughness: 0.55 });
-  const matRack = new THREE.MeshStandardMaterial({ color: 0x121a24, metalness: 0.7, roughness: 0.45 });
+  const matFloor = new THREE.MeshStandardMaterial({ map: floorTex, color: 0xdfe7f2, metalness: 0.2, roughness: 0.72, envMapIntensity: 0.8 });
+  const matWall = new THREE.MeshStandardMaterial({ map: wallTex, color: 0xd3dcea, metalness: 0.35, roughness: 0.62, envMapIntensity: 0.9 });
+  const matDark = new THREE.MeshStandardMaterial({ color: 0x39445a, metalness: 0.6, roughness: 0.45 });
+  const matCrate = new THREE.MeshStandardMaterial({ color: 0x55647d, metalness: 0.5, roughness: 0.5 });
+  const matRack = new THREE.MeshStandardMaterial({ color: 0x2a3547, metalness: 0.7, roughness: 0.4 });
   const matNeon = new THREE.MeshStandardMaterial({ color: 0x0a2530, emissive: 0x33e1ff, emissiveIntensity: 2.6, metalness: 0.3, roughness: 0.4 });
   const matNeonMag = new THREE.MeshStandardMaterial({ color: 0x2a0a16, emissive: 0xff2d78, emissiveIntensity: 2.2, metalness: 0.3, roughness: 0.4 });
 
@@ -227,10 +227,12 @@ export function buildTrainingRoom(scene, quality) {
   }
 
   // ---- lighting ----
-  const hemi = new THREE.HemisphereLight(0x9dc7ff, 0x0b1220, 0.55);
+  const hemi = new THREE.HemisphereLight(0xbcd8ff, 0x1a2432, 1.05);
+  const ambient = new THREE.AmbientLight(0x6f8bb0, 0.55);
+  group.add(ambient);
   group.add(hemi);
 
-  const key = new THREE.DirectionalLight(0xcfe8ff, 1.15);
+  const key = new THREE.DirectionalLight(0xdcecff, 2.6);
   key.position.set(6, 12, 6);
   if (preset.shadows) {
     key.castShadow = true;
@@ -244,22 +246,22 @@ export function buildTrainingRoom(scene, quality) {
   }
   group.add(key);
 
-  const fill = new THREE.DirectionalLight(0x4a7dff, 0.5);
+  const fill = new THREE.DirectionalLight(0x6f9cff, 0.9);
   fill.position.set(-8, 6, -8);
   group.add(fill);
 
   const points = [];
   for (const [x, z] of lightPositions) {
-    const pl = new THREE.PointLight(0xbfe9ff, 6, 16, 2);
+    const pl = new THREE.PointLight(0xbfe9ff, 14, 18, 2);
     pl.position.set(x, H - 0.5, z);
     group.add(pl);
     points.push(pl);
   }
-  const neonGlow = new THREE.PointLight(0x33e1ff, 3, 12, 2);
+  const neonGlow = new THREE.PointLight(0x33e1ff, 8, 14, 2);
   neonGlow.position.set(0, 2.6, -6);
   group.add(neonGlow);
 
-  const magentaGlow = new THREE.PointLight(0xff2d78, 2.4, 10, 2);
+  const magentaGlow = new THREE.PointLight(0xff2d78, 6, 12, 2);
   magentaGlow.position.set(0, 2.4, 8);
   group.add(magentaGlow);
 
