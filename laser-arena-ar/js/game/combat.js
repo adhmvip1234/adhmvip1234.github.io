@@ -1,8 +1,8 @@
 // Combat — shared battle systems used by both the training arena and the AR arena:
 // wave manager, drone spawner, hit detection, projectiles, player health, score.
-import * as THREE from '../vendor/three.module.js?b=20261216025711';
-import { Drone, DRONE_TYPES } from './drone.js?b=20261216025711';
-import { WEAPON_DEFS } from './weapon.js?b=20261216025711';
+import * as THREE from '../vendor/three.module.js?b=20261216025906';
+import { Drone, DRONE_TYPES } from './drone.js?b=20261216025906';
+import { WEAPON_DEFS } from './weapon.js?b=20261216025906';
 
 export function waveComposition(n) {
   const list = [];
@@ -131,7 +131,7 @@ export class Combat {
     let drone = this.pool.find((d) => d.type === type && !d.enabled);
     const detail = this.quality.preset.detail;
     if (!drone) {
-      drone = new Drone(type, { scene: this.scene, detail });
+      drone = new Drone(type, { scene: this.scene, detail, lights: !!this.quality.preset.droneLights });
       this.pool.push(drone);
     } else {
       drone.group.visible = true;
