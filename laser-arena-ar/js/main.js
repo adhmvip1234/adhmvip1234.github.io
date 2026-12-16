@@ -1,16 +1,16 @@
 // LASER ARENA AR — bootstrap, menus, game flow. 7ADHM STUDIOS / ادهم ياسر محمد
-import * as THREE from './vendor/three.module.js?b=20261216063711';
-import { SettingsManager } from './core/settings.js?b=20261216063711';
-import { SaveManager } from './core/save.js?b=20261216063711';
-import { AudioManager } from './core/audio.js?b=20261216063711';
-import { HapticsManager } from './core/haptics.js?b=20261216063711';
-import { QualityManager } from './core/quality.js?b=20261216063711';
-import { Engine } from './game/engine.js?b=20261216063711';
-import { ShowcaseScene, TrainingScene, ARScene } from './game/scenes.js?b=20261216063711';
-import { UI } from './ui/ui.js?b=20261216063711';
-import { setLang, lang } from './ui/i18n.js?b=20261216063711';
-import { ARManager } from './ar/arManager.js?b=20261216063711';
-import { Multiplayer } from './net/multiplayer.js?b=20261216063711';
+import * as THREE from './vendor/three.module.js?b=20261216063730';
+import { SettingsManager } from './core/settings.js?b=20261216063730';
+import { SaveManager } from './core/save.js?b=20261216063730';
+import { AudioManager } from './core/audio.js?b=20261216063730';
+import { HapticsManager } from './core/haptics.js?b=20261216063730';
+import { QualityManager } from './core/quality.js?b=20261216063730';
+import { Engine } from './game/engine.js?b=20261216063730';
+import { ShowcaseScene, TrainingScene, ARScene } from './game/scenes.js?b=20261216063730';
+import { UI } from './ui/ui.js?b=20261216063730';
+import { setLang, lang } from './ui/i18n.js?b=20261216063730';
+import { ARManager } from './ar/arManager.js?b=20261216063730';
+import { Multiplayer } from './net/multiplayer.js?b=20261216063730';
 
 const $ = (id) => document.getElementById(id);
 

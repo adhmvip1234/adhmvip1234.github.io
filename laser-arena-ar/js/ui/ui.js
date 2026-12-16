@@ -1,6 +1,6 @@
 // UIManager — screens, HUD binding, shop, settings, profile, results. Pure DOM, no framework.
-import { t, lang, setLang } from './i18n.js?b=20261216063711';
-import { WEAPONS, UPGRADES, SKINS, BOOSTS, xpForLevel } from '../core/save.js?b=20261216063711';
+import { t, lang, setLang } from './i18n.js?b=20261216063730';
+import { WEAPONS, UPGRADES, SKINS, BOOSTS, xpForLevel } from '../core/save.js?b=20261216063730';
 
 const $ = (id) => document.getElementById(id);
 

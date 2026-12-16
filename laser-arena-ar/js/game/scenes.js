@@ -1,12 +1,12 @@
 // Scenes — menu showcase, the 3D training arena, and the WebXR AR arena.
-import * as THREE from '../vendor/three.module.js?b=20261216063711';
-import { buildTrainingRoom } from './trainingRoom.js?b=20261216063711';
-import { Effects } from './effects.js?b=20261216063711';
-import { WeaponView } from './weapon.js?b=20261216063711';
-import { Combat } from './combat.js?b=20261216063711';
-import { PlayerController } from './player.js?b=20261216063711';
-import { buildDroneModel } from './drone.js?b=20261216063711';
-import { ARManager } from '../ar/arManager.js?b=20261216063711';
+import * as THREE from '../vendor/three.module.js?b=20261216063730';
+import { buildTrainingRoom } from './trainingRoom.js?b=20261216063730';
+import { Effects } from './effects.js?b=20261216063730';
+import { WeaponView } from './weapon.js?b=20261216063730';
+import { Combat } from './combat.js?b=20261216063730';
+import { PlayerController } from './player.js?b=20261216063730';
+import { buildDroneModel } from './drone.js?b=20261216063730';
+import { ARManager } from '../ar/arManager.js?b=20261216063730';
 
 // ---------------------------------------------------------------- showcase
 export class ShowcaseScene {
