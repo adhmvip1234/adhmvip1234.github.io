@@ -1,13 +1,10 @@
 /* LASER ARENA AR service worker — network-first so updates always land, cache as offline fallback */
-const VERSION = 'laser-arena-v3';
+const VERSION = 'laser-arena-20261216025711';
+// Only the shell is precached; game modules are cached at runtime (network-first), so a new
+// build is picked up on the next load instead of waiting for a cache expiry.
 const ASSETS = [
   './', './index.html', './manifest.json', './css/style.css',
-  './js/main.js', './js/vendor/three.module.js',
-  './js/core/settings.js', './js/core/save.js', './js/core/audio.js', './js/core/haptics.js', './js/core/quality.js',
-  './js/game/engine.js', './js/game/effects.js', './js/game/weapon.js', './js/game/drone.js',
-  './js/game/trainingRoom.js', './js/game/combat.js', './js/game/player.js', './js/game/scenes.js',
-  './js/ar/arManager.js', './js/ar/roomScanner.js', './js/ar/depthManager.js', './js/ar/anchorManager.js',
-  './js/ui/ui.js', './js/ui/i18n.js', './icons/icon-192.png', './icons/icon-512.png'
+  './js/vendor/three.module.js', './icons/icon-192.png', './icons/icon-512.png'
 ];
 
 self.addEventListener('install', (e) => {
