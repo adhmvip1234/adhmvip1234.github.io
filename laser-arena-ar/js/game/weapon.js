@@ -34,8 +34,9 @@ export class WeaponView {
     this.camera = camera;
     this.detail = detail === undefined ? 1 : detail;
     this.group = new THREE.Group();
-    this.group.position.set(0.235, -0.205, -0.46);
-    this.group.rotation.set(0, -0.07, 0.015);
+    this.group.position.set(0.2, -0.185, -0.62);
+    this.group.rotation.set(0, -0.06, 0.015);
+    this.group.scale.setScalar(0.86);
     this.basePos = this.group.position.clone();
     this.baseRot = this.group.rotation.clone();
     this.camera.add(this.group);
@@ -163,8 +164,8 @@ export class WeaponView {
     root.add(this.mag);
 
     // stock / rear
-    const stock = new THREE.Mesh(roundedBox(0.06, 0.085, 0.14, 0.014), M.metal);
-    stock.position.set(0, -0.005, 0.24);
+    const stock = new THREE.Mesh(roundedBox(0.05, 0.07, 0.1, 0.012), M.metal);
+    stock.position.set(0, -0.005, 0.2);
     root.add(stock);
     const cell = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.09, 12), M.glow);
     cell.rotation.z = Math.PI / 2;
