@@ -1,6 +1,6 @@
 // DepthManager — uses WebXR Depth Sensing when the device and browser provide it, to add
 // real obstacle points the drones must avoid, and to report the accuracy level to the player.
-import * as THREE from '../vendor/three.module.js?b=20261216030210';
+import * as THREE from '../vendor/three.module.js?b=20261216030600';
 
 export class DepthManager {
   constructor(session, renderer) {

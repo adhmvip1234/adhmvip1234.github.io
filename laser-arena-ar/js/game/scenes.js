@@ -1,12 +1,12 @@
 // Scenes — menu showcase, the 3D training arena, and the WebXR AR arena.
-import * as THREE from '../vendor/three.module.js?b=20261216030210';
-import { buildTrainingRoom } from './trainingRoom.js?b=20261216030210';
-import { Effects } from './effects.js?b=20261216030210';
-import { WeaponView } from './weapon.js?b=20261216030210';
-import { Combat } from './combat.js?b=20261216030210';
-import { PlayerController } from './player.js?b=20261216030210';
-import { buildDroneModel } from './drone.js?b=20261216030210';
-import { ARManager } from '../ar/arManager.js?b=20261216030210';
+import * as THREE from '../vendor/three.module.js?b=20261216030600';
+import { buildTrainingRoom } from './trainingRoom.js?b=20261216030600';
+import { Effects } from './effects.js?b=20261216030600';
+import { WeaponView } from './weapon.js?b=20261216030600';
+import { Combat } from './combat.js?b=20261216030600';
+import { PlayerController } from './player.js?b=20261216030600';
+import { buildDroneModel } from './drone.js?b=20261216030600';
+import { ARManager } from '../ar/arManager.js?b=20261216030600';
 
 // ---------------------------------------------------------------- showcase
 export class ShowcaseScene {
@@ -119,8 +119,8 @@ export class TrainingScene {
   }
 
   enter() {
-    this.engine.camera.position.set(0, 1.65, 8.5);
-    this.player.reset(new THREE.Vector3(0, 1.65, 8.5));
+    this.engine.camera.position.set(0, 1.65, 10.2);
+    this.player.reset(new THREE.Vector3(0, 1.65, 10.2));
     this.player.setEnabled(true);
     this.combat.start(this.deps.boosts || {});
     if (this.deps.audio) { this.deps.audio.resume(); this.deps.audio.startMusic(); }

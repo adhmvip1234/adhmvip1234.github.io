@@ -1,6 +1,6 @@
 // WeaponSystem (view model) — a detailed laser rifle built from real geometry, with recoil,
 // reload, heat glow and muzzle flash. Attached to the camera so it follows the view.
-import * as THREE from '../vendor/three.module.js?b=20261216030210';
+import * as THREE from '../vendor/three.module.js?b=20261216030600';
 
 function roundedRectShape(w, h, r) {
   const s = new THREE.Shape();
@@ -34,9 +34,9 @@ export class WeaponView {
     this.camera = camera;
     this.detail = detail === undefined ? 1 : detail;
     this.group = new THREE.Group();
-    this.group.position.set(0.27, -0.235, -0.58);
+    this.group.position.set(0.26, -0.25, -0.6);
     this.group.rotation.set(0, -0.14, 0.02);
-    this.group.scale.setScalar(0.8);
+    this.group.scale.setScalar(0.74);
     this.basePos = this.group.position.clone();
     this.baseRot = this.group.rotation.clone();
     this.camera.add(this.group);
