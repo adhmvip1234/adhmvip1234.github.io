@@ -55,13 +55,14 @@ export class ShowcaseScene {
       this.drones.push({ obj: built.root, rotors: built.rotors, phase: i * 1.7, radius: 3.4 + i * 0.9, speed: 0.22 + i * 0.05, y: 1.5 + i * 0.55 });
     }
 
-    this.scene.add(new THREE.HemisphereLight(0x8fc8ff, 0x05070f, 0.7));
-    const key = new THREE.DirectionalLight(0xcfe8ff, 1.4);
+    this.scene.add(new THREE.HemisphereLight(0xbcd8ff, 0x0a1220, 1.2));
+    this.scene.add(new THREE.AmbientLight(0x5577aa, 0.5));
+    const key = new THREE.DirectionalLight(0xdcecff, 2.4);
     key.position.set(4, 8, 3);
     if (q.shadows) { key.castShadow = true; key.shadow.mapSize.set(q.shadowMap, q.shadowMap); }
     this.scene.add(key);
-    const p1 = new THREE.PointLight(0x33e1ff, 12, 16, 2); p1.position.set(-3, 2.4, 2); this.scene.add(p1);
-    const p2 = new THREE.PointLight(0xff2d78, 9, 14, 2); p2.position.set(3.5, 2, -3.5); this.scene.add(p2);
+    const p1 = new THREE.PointLight(0x33e1ff, 22, 18, 2); p1.position.set(-3, 2.4, 2); this.scene.add(p1);
+    const p2 = new THREE.PointLight(0xff2d78, 16, 16, 2); p2.position.set(3.5, 2, -3.5); this.scene.add(p2);
     this.scene.environment = engine.quality.preset.envMap ? engine.envTexture : null;
   }
 
@@ -71,9 +72,9 @@ export class ShowcaseScene {
   update(dt) {
     this.t += dt;
     const cam = this.engine.camera;
-    const a = this.t * 0.12;
-    cam.position.set(Math.sin(a) * 3.4, 1.75 + Math.sin(this.t * 0.4) * 0.12, Math.cos(a) * 3.4);
-    cam.lookAt(0.4, 1.35, -1.2);
+    const a = this.t * 0.09;
+    cam.position.set(Math.sin(a) * 2.6, 1.62 + Math.sin(this.t * 0.4) * 0.1, Math.cos(a) * 2.6 + 0.6);
+    cam.lookAt(0.75, 1.15, -1.7);
     this.weapon.update(dt, { moving: false, heat: 0, lookX: 0, lookY: 0 });
     this.weapon.group.rotation.y += dt * 0.25;
     for (const d of this.drones) {
@@ -93,7 +94,7 @@ export class TrainingScene {
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color(0x05080f);
     const q = engine.quality.preset;
-    this.scene.fog = q.fog ? new THREE.Fog(0x060a14, 14, 44) : null;
+    this.scene.fog = q.fog ? new THREE.Fog(0x0b1424, 18, 52) : null;
 
     this.room = buildTrainingRoom(this.scene, engine.quality);
     this.effects = new Effects(this.scene, engine.quality);
