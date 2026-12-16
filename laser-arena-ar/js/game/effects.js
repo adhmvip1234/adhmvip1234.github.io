@@ -1,5 +1,5 @@
 // Effects — pooled tracers, sparks, explosions, hit flashes. No allocation in the hot path.
-import * as THREE from '../vendor/three.module.js?b=20261216030600';
+import * as THREE from '../vendor/three.module.js?b=20261216030730';
 
 function softSprite() {
   const c = document.createElement('canvas');

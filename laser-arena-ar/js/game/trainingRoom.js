@@ -1,8 +1,8 @@
 // TrainingRoom — the full 3D training arena: concrete floor, panel walls, pillars, crates,
 // server racks, ceiling pipes, neon strips and real lights. Also returns obstacle data used
 // by drone avoidance, player collision and shot raycasts.
-import * as THREE from '../vendor/three.module.js?b=20261216030600';
-import { roundedBox } from './weapon.js?b=20261216030600';
+import * as THREE from '../vendor/three.module.js?b=20261216030730';
+import { roundedBox } from './weapon.js?b=20261216030730';
 
 function concreteTexture(size) {
   const c = document.createElement('canvas');
@@ -173,7 +173,7 @@ export function buildTrainingRoom(scene, quality) {
   // crates and barriers
   const crateSpots = [
     [-2.2, -3.2, 1.0], [1.6, -4.6, 0.9], [3.4, 2.2, 1.1], [-3.6, 4.4, 1.0],
-    [6.4, -1.6, 0.95], [-6.8, -0.8, 1.05], [0.6, 8.2, 1.0], [-1.4, -8.6, 0.9]
+    [6.4, -1.6, 0.95], [-6.8, -0.8, 1.05], [-5.2, 8.6, 1.0], [-1.4, -8.6, 0.9]
   ];
   for (const [x, z, s] of crateSpots) {
     const stack = 1 + Math.floor(Math.random() * 2);
@@ -284,11 +284,11 @@ export function buildTrainingRoom(scene, quality) {
     points.push(pl);
   }
   const neonGlow = new THREE.PointLight(0x33e1ff, 8, 14, 2);
-  neonGlow.position.set(0, 2.6, -6);
+  neonGlow.position.set(0, 2.6, 6.5);
   group.add(neonGlow);
 
-  const magentaGlow = new THREE.PointLight(0xff2d78, 6, 12, 2);
-  magentaGlow.position.set(0, 2.4, 8);
+  const magentaGlow = new THREE.PointLight(0xff2d78, 5, 12, 2);
+  magentaGlow.position.set(0, 2.4, -8);
   group.add(magentaGlow);
 
   const bounds = new THREE.Box3(
