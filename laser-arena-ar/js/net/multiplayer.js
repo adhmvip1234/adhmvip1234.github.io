@@ -51,7 +51,8 @@ export class Multiplayer {
         if (!settled) { settled = true; resolve(this.code); }
       });
       peer.on('connection', (conn) => {
-        if (this.conn && this.conn.open) { try { conn.close(); } catch (e) {} return; }
+        // accept the newest connection; drop an older one instead of refusing the new one
+        if (this.conn && this.conn.open && this.conn !== conn) { try { this.conn.close(); } catch (e) {} }
         this._attach(conn);
       });
       peer.on('error', (err) => {
@@ -89,7 +90,7 @@ export class Multiplayer {
         const type = err && err.type ? err.type : 'error';
         fail(type === 'peer-unavailable' ? 'room-not-found' : type);
       });
-      setTimeout(() => { if (!settled) fail('timeout'); }, 15000);
+      setTimeout(() => { if (!settled) fail('timeout'); }, 12000);
     });
   }
 
